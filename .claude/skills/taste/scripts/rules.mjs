@@ -45,7 +45,7 @@ export const rules = [
     id: "hex-color",
     severity: "fail",
     files: NOT_SHADCN(TSX),
-    pattern: /(?<![&\w])#[0-9a-fA-F]{3,8}\b/g,
+    pattern: /(?<![&0-9A-Za-z])#[0-9a-fA-F]{3,8}\b/g,
     message: "hex color in a component. Use a token class, or var(--color-x) with withAlpha.",
   },
   {
