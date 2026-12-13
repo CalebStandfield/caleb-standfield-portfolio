@@ -133,10 +133,12 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
           }}
           className="flex h-11 min-w-0 items-center font-mono text-sm tracking-wide sm:text-base"
         >
-          <span className="text-orange">caleb</span>
-          <span className="text-muted-line">::</span>
-          <span className="text-ink-text">standfield</span>
-          <span className="hidden text-muted-line xl:inline"> // CS @ Utah</span>
+          <span>
+            <span className="text-orange">caleb</span>
+            <span className="text-muted-line">::</span>
+            <span className="text-ink-text">standfield</span>
+            <span className="hidden text-muted-line xl:inline"> // CS @ Utah</span>
+          </span>
         </a>
 
         <div className="flex items-center gap-4 lg:gap-6">
