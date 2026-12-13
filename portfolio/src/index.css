@@ -35,6 +35,13 @@ html {
   --color-blue: var(--blue);
   --color-violet: var(--violet);
   --color-red: #FA0F00;
+  /* Phone frame tones (DeviceFrame), black titanium. A physical object, so fixed in both themes. */
+  --color-device-hi: #D4D4D8;
+  --color-device-mid: #6B6B70;
+  --color-device-low: #2A2A2D;
+  --color-device-deep: #111113;
+  --color-device-sheen: #9A9AA0;
+  --color-device-glass: #020203;
   --color-syntax-func: var(--syntax-func);
   --color-syntax-punct: var(--syntax-punct);
   --color-sidebar-ring: var(--sidebar-ring);

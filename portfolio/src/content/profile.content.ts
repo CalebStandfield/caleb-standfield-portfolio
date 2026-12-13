@@ -4,12 +4,13 @@
 
 export type ProjectStatus = "complete" | "in_progress";
 
-// One carousel slide. `images` shows its srcs side by side (phone shots).
+// One carousel slide. `images` shows its srcs side by side. `phone` shows one app screenshot (720x1566) inside a phone frame; back to back phone slides keep the phone in place and swap only its screen.
 // Videos and posters live in public/ like images; run `npm run images` after
 // adding a poster so it gets WebP variants.
 export type ProjectMedia =
   | { type: "image"; src: string }
   | { type: "images"; srcs: string[] }
+  | { type: "phone"; src: string; alt: string }
   | { type: "video"; src: string; poster?: string };
 
 export interface ProjectData {
@@ -76,49 +77,27 @@ export const projectSlots: ProjectData[] = [
     status: "in_progress",
     title: "Cadenza",
     summary:
-      "Apple Music companion app for song tagging, query-based playlists, and listening analytics. Capstone project. I own the LLM song-tagging integration end to end, and built a persistent listening-event queue with deduplicated ingestion so retries never double count. SQL-backed analytics drive calendar heatmaps, tag filters, and ranked listening history.",
+      "Music app built on Apple Music. Tag the songs in your library, then pull playlists back out with drag and drop tag queries. Capstone project on a team of four.",
+    details: [
+      "I own LLM song tagging end to end, from the Rust service to the React Native UI. I also built the listening event queue with deduplicated ingestion, so retries never double count.",
+    ],
     tags: [
       "Rust",
+      "axum",
       "TypeScript",
       "React Native",
+      "Expo",
       "PostgreSQL",
+      "Supabase",
       "LLM Integration",
-      "System Architecture",
-      "Caching",
     ],
     media: [
-      {
-        type: "images",
-        srcs: [
-          "/cadenza/library_left.jpg",
-          "/cadenza/account_middle.jpg",
-          "/cadenza/search_right.jpg",
-        ],
-      },
-      {
-        type: "images",
-        srcs: [
-          "/cadenza/media_left.jpg",
-          "/cadenza/media_middle.jpg",
-          "/cadenza/media_right.jpg",
-        ],
-      },
-      {
-        type: "images",
-        srcs: [
-          "/cadenza/query_left.jpg",
-          "/cadenza/query_middle.jpg",
-          "/cadenza/query_right.jpg",
-        ],
-      },
-      {
-        type: "images",
-        srcs: [
-          "/cadenza/analytics_left.jpg",
-          "/cadenza/analytics_middle.jpg",
-          "/cadenza/analytics_right.jpg",
-        ],
-      },
+      { type: "phone", src: "/cadenza/screens/library.webp", alt: "Cadenza library home with playlists, artists, albums, songs, queries and tags" },
+      { type: "phone", src: "/cadenza/screens/tags.webp", alt: "Cadenza tags page, a colored card per tag with its song count" },
+      { type: "phone", src: "/cadenza/screens/metadata.webp", alt: "Cadenza suggested tags and metadata tags for a song" },
+      { type: "phone", src: "/cadenza/screens/query.webp", alt: "Cadenza query builder combining two tags, 62 results" },
+      { type: "phone", src: "/cadenza/screens/analytics.webp", alt: "Cadenza analytics with the top songs this week" },
+      { type: "phone", src: "/cadenza/screens/live.webp", alt: "Cadenza live session with requests, people and chat" },
     ],
   },
   {

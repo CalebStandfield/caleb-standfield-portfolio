@@ -52,7 +52,7 @@ Do not bring in new dependencies without explicit permission.
   top of `ProjectWheel.tsx`; card width per breakpoint is `--card-w` on the
   stage. All cards share one grid cell, so wheel height = tallest
   card and spinning never moves the page. Each project's `media` is a list of
-  slides (`image`, `images` side by side, or `video` with optional `poster`).
+  slides (`image`, `images` side by side, `phone` for one 720x1566 app screenshot in `DeviceFrame`, or `video` with optional `poster`). Slides only change on click, never on a timer. Back to back `phone` slides share one motion key so the phone stays put and only the screen fades; phone screenshots live in `public/<project>/screens/` as webp and render without the image pipeline. `DeviceFrame.css` sizes everything off `--media-h`; its tones are the fixed `device-*` tokens in `index.css`.
   Add a video by dropping the mp4 in `public/<project>/` and adding a `video`
   slide; it plays only on the front card when on screen. Media frame height is
   the `--media-h` var on `ProjectCard`. The rail's `application` cluster
