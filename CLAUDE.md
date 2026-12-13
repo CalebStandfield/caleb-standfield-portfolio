@@ -108,3 +108,7 @@ LinkedIn. All share `.claude/reviewers/RUBRIC.md` for input and output format.
 Run them in parallel on a brief (surface, limits, goal, labeled candidates),
 aggregate rankings, rewrite, repeat. Add a persona by dropping in another
 `review-<name>.md` that points at the rubric.
+
+## Taste skill
+
+`.claude/skills/taste/` holds the design rules for the site (system, layout, motion, copy, check), adapted from the open source taste-skill. Use it for any design, redesign, or polish work. `node .claude/skills/taste/scripts/taste-lint.mjs` (from the repo root, no deps) checks the countable rules; rules are one object each in `scripts/rules.mjs`, silence a hit with `taste-ignore <id> <reason>` on the line or the line above.
