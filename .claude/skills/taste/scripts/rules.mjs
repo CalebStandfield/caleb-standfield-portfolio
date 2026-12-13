@@ -30,15 +30,18 @@ const COPY = /^content\/.*\.ts$|\.tsx$/;
 const NOT_SHADCN = (re) => ({ test: (p) => re.test(p) && !p.startsWith("components/ui/") });
 const NOT_GENERATED = (re) => ({ test: (p) => re.test(p) && !p.endsWith(".generated.ts") });
 
-// 13px floor. Matches text-xs and arbitrary text-[Npx] / text-[Nrem] under 13px.
-function tooSmall(line) {
+// Text size floor in px. Matches text-xs (12px) and arbitrary text-[Npx] / text-[Nrem].
+const under = (floor) => (line) => {
   const hits = [];
   for (const m of line.matchAll(/\btext-(xs|\[(\d*\.?\d+)(px|rem)\])/g)) {
-    if (m[1] === "xs") hits.push(m[0]);
-    else if ((m[3] === "rem" ? Number(m[2]) * 16 : Number(m[2])) < 13) hits.push(m[0]);
+    const px = m[1] === "xs" ? 12 : m[3] === "rem" ? Number(m[2]) * 16 : Number(m[2]);
+    if (px < floor) hits.push(m[0]);
   }
   return hits;
-}
+};
+
+// Diagrams (the system rail) are pictures of a system; their labels have their own, lower floor (system.md, Type).
+const DIAGRAM = /(^|\/)SystemRail\.tsx$/;
 
 export const rules = [
   {
@@ -65,9 +68,16 @@ export const rules = [
   {
     id: "small-text",
     severity: "warn",
-    files: NOT_SHADCN(STYLES),
-    test: tooSmall,
+    files: { test: (p) => NOT_SHADCN(STYLES).test(p) && !DIAGRAM.test(p) },
+    test: under(13),
     message: "text under 13px. Use text-[13px] (label) or larger.",
+  },
+  {
+    id: "diagram-text",
+    severity: "warn",
+    files: DIAGRAM,
+    test: under(11),
+    message: "diagram label under 11px. Diagram labels floor at 11px.",
   },
   {
     id: "tracked-caps",

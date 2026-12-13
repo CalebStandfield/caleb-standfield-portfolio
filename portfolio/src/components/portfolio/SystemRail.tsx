@@ -75,7 +75,7 @@ const PULSE_SPEED = 270;
 const MAX_PULSES = 48;
 const PULSE_HOLD_MS = 120;
 const PULSE_FADE_MS = 260;
-const LABEL_HEIGHT = 18;
+const LABEL_HEIGHT = 20;
 const CARD_CLEARANCE = 5;
 // How far apart to push the shared mid-lane of parallel edges so their straight
 // runs don't stack on the same pixels. Driven by each edge's port offset, which
@@ -128,7 +128,7 @@ function computePortOffsets(nodeRects: Record<string, Rect>): Map<string, number
 }
 
 function labelWidth(label: string): number {
-  return Math.max(42, label.length * 5.8 + 18);
+  return Math.max(46, label.length * 6.8 + 18);
 }
 
 function sceneColor(scene: SystemScene): string {
@@ -707,9 +707,9 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
               />
               <text
                 x="0"
-                y="3"
+                y="4"
                 style={{ fill: segment.color }}
-                className="font-mono text-[8px] tracking-[0.05em]"
+                className="font-mono text-[11px]"
                 textAnchor="middle"
               >
                 {segment.edge.label}
@@ -726,14 +726,13 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
         .map((cluster) => (
           <div
             key={`${cluster.id}-mock-label`}
-            className="absolute z-[4] text-center font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted-line/65"
+            className="absolute z-[4] text-center font-mono text-[13px] text-muted-line"
             style={{
               ...alignedStyle(cluster.width, cluster.align),
               top: stagePositions[cluster.stage] + cluster.offset - 48,
             }}
           >
-            <p>Conceptual system // real architecture patterns.</p>
-            <p className="mt-1">A little systems theater while you get to know me.</p>
+            <p>// sample system design</p>
           </div>
         ))}
 
@@ -767,7 +766,7 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
             transition={{ duration: reduceMotion ? 0 : 0.4 }}
           >
             <p
-              className="mb-2 font-mono text-[0.5rem] uppercase tracking-[0.16em]"
+              className="mb-2 font-mono text-[11px]"
               style={{ color: sceneColor(standalone.scene) }}
             >
               {standalone.eyebrow}
@@ -940,16 +939,16 @@ const SystemCluster = memo(function SystemCluster({
     >
       <header className="relative z-[4] mb-4 flex min-w-0 items-center gap-2 border-b border-muted-line/12 pb-3 font-mono">
         <span
-          className="text-[0.56rem] tracking-[0.16em]"
+          className="text-[11px]"
           style={{ color: sceneColor(cluster.scene) }}
         >
           {cluster.order}
         </span>
         <div className="min-w-0">
-          <h2 className="truncate text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-ink-text">
+          <h2 className="truncate text-[13px] font-medium text-ink-text">
             {cluster.title}
           </h2>
-          <p className="mt-0.5 truncate text-[0.48rem] tracking-[0.08em] text-muted-line/65">
+          <p className="mt-0.5 truncate text-[11px] text-muted-line">
             {cluster.subtitle}
           </p>
         </div>
@@ -1066,7 +1065,7 @@ const SystemNode = memo(function SystemNode({
       >
         <div className="min-h-0 overflow-hidden border-t border-muted-line/12 bg-ink/22">
           <div className="flex items-center justify-between px-2 pt-1.5 xl:px-2.5">
-            <span className="font-mono text-[0.47rem] uppercase tracking-[0.13em] text-muted-line/70">
+            <span className="font-mono text-[11px] text-muted-line">
               {node.language}
             </span>
             <span className="size-1 rounded-full bg-green shadow-[0_0_6px_var(--color-green)]" />
