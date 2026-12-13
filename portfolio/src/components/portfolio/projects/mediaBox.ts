@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-const MAX_MEDIA_H = 288; // px, matches the xl --media-h in ProjectCard
+const MAX_MEDIA_H = 416; // px, matches the xl --media-h in ProjectCard
 const IMAGE_GAP = 8; // px, matches gap-2 between side-by-side images
 // rough share of the viewport the front card's media takes per breakpoint, so
 // the browser picks a file for the real box and not the whole screen

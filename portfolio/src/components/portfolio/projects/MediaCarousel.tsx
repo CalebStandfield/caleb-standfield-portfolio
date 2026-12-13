@@ -11,10 +11,10 @@ import type { ProjectMedia } from "@/content/profile.content";
 import { aspectRatioOf, preloadImages } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { ResponsiveImage } from "../ResponsiveImage";
+import { DeviceFrame } from "./DeviceFrame";
 import { mediaBox } from "./mediaBox";
 import { MediaVideo } from "./MediaVideo";
 
-const AUTO_MS = 4000; // auto-advance interval
 const SLIDE_S = 0.5; // slide transition length
 
 // dir 1 = forward: new slide enters from the right, old one leaves left.
@@ -26,7 +26,7 @@ const slideVariants: Variants = {
 };
 
 function slideImages(slide: ProjectMedia): string[] {
-  if (slide.type === "image") return [slide.src];
+  if (slide.type === "image" || slide.type === "phone") return [slide.src];
   if (slide.type === "images") return slide.srcs;
   return slide.poster ? [slide.poster] : [];
 }
@@ -35,10 +35,7 @@ function slideKey(slide: ProjectMedia): string {
   return slide.type === "images" ? slide.srcs.join("|") : slide.src;
 }
 
-// Cycles a project's media one slide at a time. Auto-advances every AUTO_MS
-// while `active` and on screen, pauses on hover and never leaves a video slide
-// on its own. Fixed-height frame (--media-h), items keep their natural ratio.
-// Arrows on each side and clickable dots below; a single slide shows neither.
+// Steps through a project's media one slide at a time, only when the visitor clicks an arrow or a dot. Fixed-height frame (--media-h), items keep their natural ratio. Back to back phone slides share one motion key, so the phone stays in place and only its screen changes. A single slide shows no controls.
 export function MediaCarousel({
   media,
   title,
@@ -51,10 +48,8 @@ export function MediaCarousel({
   const rootRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rootRef, { margin: "200px" });
   const [{ index, dir }, setSlide] = useState({ index: 0, dir: 1 });
-  const [paused, setPaused] = useState(false);
   const count = media.length;
   const live = active && inView;
-  const onVideo = media[index]?.type === "video";
 
   // fetch the next slide while this one shows, so the swap is instant
   useEffect(() => {
@@ -64,15 +59,6 @@ export function MediaCarousel({
     const ratio = aspectRatioOf(next[0]) ?? 16 / 9;
     preloadImages(next, mediaBox(ratio, next.length).sizes);
   }, [live, count, media, index]);
-
-  useEffect(() => {
-    if (paused || !live || onVideo || count <= 1) return;
-    const id = window.setInterval(
-      () => setSlide((s) => ({ index: (s.index + 1) % count, dir: 1 })),
-      AUTO_MS,
-    );
-    return () => window.clearInterval(id);
-  }, [paused, live, onVideo, count]);
 
   const go = (next: number, dir: number) =>
     setSlide({ index: ((next % count) + count) % count, dir });
@@ -89,19 +75,14 @@ export function MediaCarousel({
   }
 
   return (
-    <div
-      ref={rootRef}
-      className="w-full"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <div ref={rootRef} className="w-full">
       <div className="relative">
         {/* both slides share one grid cell during the swap, so the frame keeps
           its height and overflow-hidden clips anything outside it */}
         <div className="grid h-(--media-h) w-full overflow-hidden">
           <AnimatePresence initial={false} custom={dir}>
             <motion.div
-              key={index}
+              key={media[index].type === "phone" ? "phone" : index}
               custom={dir}
               variants={slideVariants}
               initial="enter"
@@ -178,6 +159,10 @@ function Slide({
   eager: boolean;
   playing: boolean;
 }) {
+  if (slide.type === "phone") {
+    return <DeviceFrame src={slide.src} alt={slide.alt} eager={eager} />;
+  }
+
   if (slide.type === "video") {
     return (
       <MediaVideo
