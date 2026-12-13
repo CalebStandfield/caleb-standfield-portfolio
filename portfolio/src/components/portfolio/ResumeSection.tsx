@@ -1,6 +1,6 @@
 import { ArrowUpRight, DownloadSimple, FilePdf } from "@phosphor-icons/react";
 
-import { resume, site } from "@/content/profile.content";
+import { copy, resume, site } from "@/content/profile.content";
 import { Highlight } from "./Highlight";
 import { SectionHeading } from "./SectionHeading";
 
@@ -12,9 +12,8 @@ export function ResumeSection() {
       className="scroll-mt-0 py-24 sm:py-28 lg:py-32"
     >
       <SectionHeading
-        eyebrow="resume"
-        title="Education and technical range"
-        description="Key points from my resume, full resume viewable or downloadable below."
+        title={copy.resume.title}
+        description={copy.resume.intro}
         systemAnchor="resume"
       />
 
@@ -82,7 +81,7 @@ export function ResumeSection() {
           className="btn-primary"
         >
           <FilePdf size={17} weight="bold" />
-          View PDF
+          Read the PDF
           <ArrowUpRight size={15} weight="bold" />
         </a>
         <a
@@ -91,7 +90,7 @@ export function ResumeSection() {
           className="btn-secondary"
         >
           <DownloadSimple size={17} weight="bold" />
-          Download resume
+          Download the PDF
         </a>
       </div>
     </section>

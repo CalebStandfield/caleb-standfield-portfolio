@@ -50,6 +50,27 @@ export const site = {
   resumeUrl: "/Caleb_Standfield_Resume.pdf",
 } as const;
 
+// Words on the page that are not project or resume data. Headings name a thing, intros add a fact or stay empty.
+export const copy = {
+  hero: {
+    title: "Caleb Standfield, full stack software engineer.",
+    lead: "New grad, University of Utah, Dec 2026. Prev. Software Engineer Intern at Adobe, where I built an LLM pipeline that migrates analytics code to the Web SDK.",
+  },
+  projects: {
+    title: "Projects",
+    intro: "Cadenza (an Apple Music app), an HTTP server in Rust, a C++ blackjack engine, and a Vim trainer.",
+  },
+  resume: {
+    title: "Education and skills",
+    intro: "B.S. Computer Science, University of Utah. AI track, Japanese minor, GPA 3.788.",
+  },
+  contact: {
+    title: "Open to new grad roles",
+    intro: "Full stack and backend roles, graduating Dec 2026. Email is the best way to reach me.",
+    footer: "Built with React and TypeScript.",
+  },
+} as const;
+
 export const contactLinks: ContactLink[] = [
   {
     id: "email",

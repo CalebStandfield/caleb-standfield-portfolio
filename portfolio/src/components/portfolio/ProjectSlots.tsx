@@ -1,4 +1,4 @@
-import { projectSlots } from "@/content/profile.content";
+import { copy, projectSlots } from "@/content/profile.content";
 import { SectionHeading } from "./SectionHeading";
 import { ProjectCard } from "./projects/ProjectCard";
 import { ProjectWheel } from "./projects/ProjectWheel";
@@ -11,9 +11,8 @@ export function ProjectSlots() {
       className="scroll-mt-0 py-24 sm:py-28 lg:pt-32 lg:pb-48"
     >
       <SectionHeading
-        eyebrow="selected work"
-        title="Projects"
-        description="My highlighted projects. Scroll left or right to move to the next project; use arrows to advance to the next picture per project. "
+        title={copy.projects.title}
+        description={copy.projects.intro}
         systemAnchor="projects"
       />
 
