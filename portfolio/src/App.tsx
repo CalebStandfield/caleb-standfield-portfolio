@@ -24,16 +24,27 @@ import {
   smoothScrollToY,
 } from "@/components/portfolio/scrollUtils";
 import type { PortfolioStage } from "@/components/portfolio/portfolio.types";
+import {
+  portfolioStages,
+  stagePaths,
+  stageSectionId,
+} from "@/components/portfolio/portfolio.routes";
 import { withAlpha } from "@/lib/color";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-const navigation = [
-  { path: "/experience", sectionId: "experience", label: "Experience", stage: "experience" },
-  { path: "/projects", sectionId: "projects", label: "Projects", stage: "projects" },
-  { path: "/resume", sectionId: "resume", label: "Resume", stage: "resume" },
-  { path: "/contact", sectionId: "contact", label: "Contact", stage: "contact" },
-] as const;
+// Nav word for each stage that gets one; the hero is reached through the logo. Paths, section ids and order come from portfolio.routes, so a new section is one entry here.
+const navLabels: Partial<Record<PortfolioStage, string>> = {
+  experience: "Experience",
+  projects: "Projects",
+  resume: "Resume",
+  contact: "Contact",
+};
+
+const navigation = portfolioStages.flatMap((stage) => {
+  const label = navLabels[stage];
+  return label ? [{ stage, label, path: stagePaths[stage], sectionId: stageSectionId[stage] }] : [];
+});
 
 const socials = [
   {
@@ -145,7 +156,7 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
         </a>
 
         <div className="flex items-center gap-4 lg:gap-6">
-          <div className="hidden items-center gap-6 sm:flex lg:gap-8">
+          <div className="hidden items-center gap-6 md:flex lg:gap-8">
             {navigation.map((item) => (
               <a
                 key={item.path}
@@ -171,7 +182,7 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
                 rel="noreferrer"
                 aria-label={label}
                 title={label}
-                className={cn(iconButtonClass, "hidden sm:flex")}
+                className={cn(iconButtonClass, "hidden md:flex")}
               >
                 <Icon size={22} weight="fill" />
               </a>
@@ -183,7 +194,7 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
               aria-expanded={menuOpen}
               aria-controls="phone-menu"
               onClick={() => setMenuOpen((open) => !open)}
-              className={cn(iconButtonClass, "-mr-2 sm:hidden")}
+              className={cn(iconButtonClass, "-mr-2 md:hidden")}
             >
               {menuOpen ? <X size={22} weight="bold" /> : <List size={22} weight="bold" />}
             </button>
@@ -194,7 +205,7 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
       {menuOpen && (
         <div
           id="phone-menu"
-          className="fixed inset-x-0 top-[4.35rem] bottom-0 flex flex-col bg-ink px-4 pt-2 pb-8 sm:hidden"
+          className="fixed inset-x-0 top-[4.35rem] bottom-0 flex flex-col bg-ink px-4 pt-2 pb-8 md:hidden"
           onClick={() => setMenuOpen(false)}
         >
           {navigation.map((item) => (

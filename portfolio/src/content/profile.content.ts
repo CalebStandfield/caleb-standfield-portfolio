@@ -65,7 +65,6 @@ export const copy = {
   },
   resume: {
     title: "Resume",
-    intro: "B.S. Computer Science, University of Utah. AI track, Japanese minor, GPA 3.788.",
   },
   contact: {
     title: "Open to new grad roles",

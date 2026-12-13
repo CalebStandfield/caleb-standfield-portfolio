@@ -78,7 +78,7 @@ export function ProfileHero() {
       className="flex min-h-svh scroll-mt-24 flex-col pt-24 pb-8 sm:pt-32 sm:pb-16"
     >
       <h1
-        className="max-w-3xl overflow-hidden pb-1 font-heading text-4xl font-medium leading-[1.06] tracking-[-0.035em] text-ink-text sm:text-5xl xl:text-[4rem]"
+        className="max-w-3xl overflow-hidden pb-1 font-heading text-[2rem] font-medium leading-[1.06] tracking-[-0.035em] text-ink-text sm:text-5xl xl:text-[4rem]"
         data-system-anchor="hero"
       >
         <motion.span
@@ -110,7 +110,7 @@ export function ProfileHero() {
       </Follow>
 
       <motion.article
-        className="mt-12 overflow-hidden rounded-2xl border border-muted-line/25 bg-panel shadow-card"
+        className="mt-8 overflow-hidden rounded-2xl border border-muted-line/25 bg-panel shadow-card sm:mt-12"
         initial={reduceMotion ? false : { scale: 0.98 }}
         animate={{ scale: 1 }}
         transition={{ duration: 0.9, ease: ENTER_EASE }}
@@ -154,7 +154,7 @@ export function ProfileHero() {
         </header>
 
         {/* portrait and the struct sit side by side on sm+; only the struct folds */}
-        <div className="flex flex-col items-center gap-6 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8">
+        <div className="flex flex-col items-center gap-6 p-3 sm:flex-row sm:items-center sm:gap-8 sm:p-8">
           <div className="hidden sm:block">
             <ProfilePortrait />
           </div>
@@ -170,7 +170,7 @@ export function ProfileHero() {
                 expanded ? "opacity-100 delay-300" : "opacity-0 duration-150",
               )}
             >
-                <pre className="overflow-x-auto rounded-lg border border-muted-line/20 bg-ink/60 px-4 py-4 font-mono text-[13px] leading-relaxed">
+                <pre className="overflow-x-auto rounded-lg border border-muted-line/20 bg-ink/60 px-3 py-3 font-mono sm:px-4 sm:py-4 text-[13px] leading-relaxed">
                   <code>
                     {lines.map((spans, index) => (
                       <span

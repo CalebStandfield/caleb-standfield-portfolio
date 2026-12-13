@@ -24,7 +24,7 @@ The judge is a screenshot at `scrollY = k * viewport height`. Each one should sh
 
 - **The check for a tall section:** take a screenshot at every scroll position where a section heading sits at the top under the nav. The screenshot must not show a card cut by the bottom edge whose top is in the previous section. Put differently, the gap between one section's last content and the next heading is the section's bottom padding plus the next one's top padding, never less.
 - **The last section** (contact) is the one exception to the shared padding: it ends on its footer, which may leave it shorter than a screen. Never push empty space in to fill the screen.
-- **No card taller than a screen, with a buffer, from 640px up.** Any single card (a project card, the hero card) is at most the viewport minus the nav minus 24px: 806px at 1440x900. The buffer means one more line of copy does not quietly break it. On a phone the column is too narrow for that without hiding content, so there a card may run past one screen, but its title and its media show together on the first screen it enters.
+- **No card taller than a screen, with a buffer, from 640px up.** Any single card (a project card, the hero card) is at most the viewport minus the nav minus 24px: 806px at 1440x900. The buffer means one more line of copy does not quietly break it. On a phone the column is too narrow for that without hiding content, so there a card may run past one screen, but its title and its media show together on the first screen it enters, and its links are never the only thing pushed past that screen with nothing else below the media.
 - **Top aligned.** The h2 is the first content, the section's top padding under the section top. Never center content vertically in a tall box.
 - **Fill.** A short block (a quote, a facts row, the contact links) merges into the section above as its last element. No strip sections.
 - **Separation** by a ground change or space, never by rules or shadows between sections.
@@ -54,7 +54,7 @@ The judge is a screenshot at `scrollY = k * viewport height`. Each one should sh
 ## Pictures
 
 - Project media keeps one ratio per row (16:10, 4:3, or 1:1), `object-cover`, `rounded-lg`, inside a frame with `overflow-hidden`.
-- No picture taller than one screen's content (about 708px) outside the hero.
+- No picture taller than one screen's content (about 680px at 1440x900) outside the hero.
 - Full bleed only for a layer behind a section's words. Never out to one side only.
 - Every image through `ResponsiveImage` with its original public path. Rerun `npm run images` after adding one.
 - Video: muted, inline, poster first, plays only on the front card while on screen.

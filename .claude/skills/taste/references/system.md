@@ -65,7 +65,7 @@ Never an arbitrary radius (`rounded-[0.7rem]`). Never mix sharp and round on the
 - Fixed, full width, opaque ground (`bg-ink`), 1px hairline under it from the first paint. Same at every scroll depth: no shrink, hide, color flip, or floating pill. Prefer opaque over `backdrop-blur` with a translucent ground; if blur stays, it is the one exception and is reported.
 - Its inner width and side padding match the content's, so the logo sits on the left content line and the last control ends on the right one.
 - Three to five plain one-word nouns, mono, never wrapping. The active section: orange text plus a 2px bar or drawn line, one at a time.
-- Under 640px: the words move into a full-screen sheet behind a 44x44 menu button with `aria-expanded`.
+- Under 768px (once the words and icons no longer fit on one line beside the logo): the words and social links move into a full-screen sheet behind a 44x44 menu button with `aria-expanded`. Check the bar at 640, 700 and 768 after adding a nav word.
 
 ## Cards
 

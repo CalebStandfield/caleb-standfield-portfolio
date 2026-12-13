@@ -12,11 +12,10 @@ export function ResumeSection() {
     >
       <SectionHeading
         title={copy.resume.title}
-        description={copy.resume.intro}
         systemAnchor="resume"
       />
 
-      <div className="mt-12 overflow-hidden rounded-2xl border border-muted-line/25 bg-surface/55">
+      <div className="mt-8 sm:mt-12 overflow-hidden rounded-2xl border border-muted-line/25 bg-surface/55">
         <div className="border-b border-muted-line/20 p-4 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div>
@@ -51,7 +50,7 @@ export function ResumeSection() {
           {resume.skills.map((group) => (
             <div
               key={group.label}
-              className="grid gap-3 p-4 sm:grid-cols-[9rem_1fr] sm:p-6"
+              className="grid gap-1 px-4 py-2 sm:grid-cols-[9rem_1fr] sm:gap-3 sm:p-6"
             >
               <h3 className="font-mono text-[13px] font-medium text-orange">
                 {group.label}
@@ -64,7 +63,7 @@ export function ResumeSection() {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <a
           href={site.resumeUrl}
           target="_blank"
