@@ -67,9 +67,7 @@ export function MediaCarousel({
     return (
       <div className="flex h-(--media-h) w-full flex-col items-center justify-center rounded-xl border border-dashed border-muted-line/30 text-muted-line/65">
         <ImageSquare size={32} weight="thin" />
-        <span className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.22em]">
-          Project media
-        </span>
+        <span className="mt-2 font-mono text-[13px]">No media yet</span>
       </div>
     );
   }
@@ -108,7 +106,7 @@ export function MediaCarousel({
               type="button"
               aria-label="Previous media"
               onClick={() => go(index - 1, -1)}
-              className="absolute inset-y-0 left-2 flex items-center text-muted-line transition-colors hover:text-orange focus-visible:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+              className="absolute inset-y-0 left-0 flex w-11 items-center justify-center text-muted-line transition-colors hover:text-orange focus-visible:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
             >
               <CaretLeft size={28} weight="bold" />
             </button>
@@ -116,7 +114,7 @@ export function MediaCarousel({
               type="button"
               aria-label="Next media"
               onClick={() => go(index + 1, 1)}
-              className="absolute inset-y-0 right-2 flex items-center text-muted-line transition-colors hover:text-orange focus-visible:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+              className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-line transition-colors hover:text-orange focus-visible:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
             >
               <CaretRight size={28} weight="bold" />
             </button>
@@ -125,20 +123,25 @@ export function MediaCarousel({
       </div>
 
       {count > 1 && (
-        <div className="mt-3 flex justify-center gap-2">
+        <div className="mt-1 flex justify-center">
           {media.map((slide, i) => (
             <button
               key={slideKey(slide)}
               type="button"
               aria-label={`Go to media ${i + 1}`}
               onClick={() => go(i, i < index ? -1 : 1)}
-              className={cn(
-                "rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange",
-                i === index
-                  ? "size-2.5 bg-orange"
-                  : "size-2 bg-muted-line/60 hover:bg-muted-line",
-              )}
-            />
+              aria-current={i === index}
+              className="group/dot flex size-7 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange"
+            >
+              <span
+                className={cn(
+                  "rounded-full transition-colors duration-150",
+                  i === index
+                    ? "size-2.5 bg-orange"
+                    : "size-2 bg-muted-line/60 group-hover/dot:bg-muted-line",
+                )}
+              />
+            </button>
           ))}
         </div>
       )}

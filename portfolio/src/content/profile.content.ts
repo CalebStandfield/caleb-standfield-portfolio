@@ -205,7 +205,7 @@ export const resume = {
   },
   skills: [
     {
-      label: "Relevant Coursework",
+      label: "Coursework",
       values: [
         "Algorithms",
         "Data Structures",

@@ -25,25 +25,25 @@ export function ResumeSection() {
               <p className="font-heading text-xl font-semibold text-ink-text">
                 {resume.education.school}
               </p>
-              <p className="font-bold text-1xl text-orange">
+              <p className="mt-1 text-lg text-orange">
                 {resume.education.degree}
               </p>
             </div>
-            <p className="font-mono text-xs text-ink-text">
+            <p className="font-mono text-sm text-muted-line">
               {resume.education.location}
             </p>
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2">
             {resume.education.details.map((detail) => (
-              <span key={detail} className="resume-chip text-ink-text">
+              <span key={detail} className="chip text-ink-text">
                 {detail}
               </span>
             ))}
-            <span className="resume-chip text-cyan">
+            <span className="chip text-ink-text">
               {resume.education.graduation}
             </span>
-            <span className="resume-chip text-orange">
+            <span className="chip text-ink-text">
               {resume.education.gpa}
             </span>
           </div>
@@ -55,19 +55,19 @@ export function ResumeSection() {
               key={group.label}
               className="grid gap-3 p-5 sm:grid-cols-[9rem_1fr] sm:p-6"
             >
-              <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-orange">
+              <h3 className="font-mono text-[13px] font-medium text-orange">
                 {group.label}
               </h3>
-              <p className="text-sm leading-6 text-muted-line">
+              <p className="text-base leading-7 text-ink-text/80">
                 {group.values.join(" / ")}
               </p>
             </div>
           ))}
           <div className="grid gap-3 p-5 sm:grid-cols-[9rem_1fr] sm:p-6">
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-orange">
-              Work Experience
+            <h3 className="font-mono text-[13px] font-medium text-orange">
+              Work experience
             </h3>
-            <p className="text-sm leading-6 text-muted-line">
+            <p className="text-base leading-7 text-ink-text/80">
               <Highlight>{resume.work}</Highlight>
             </p>
           </div>
@@ -79,7 +79,7 @@ export function ResumeSection() {
           href={site.resumeUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-11 items-center gap-2 rounded-lg bg-orange px-5 font-mono text-sm font-semibold text-on-orange transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          className="btn-primary"
         >
           <FilePdf size={17} weight="bold" />
           View PDF
@@ -88,7 +88,7 @@ export function ResumeSection() {
         <a
           href={site.resumeUrl}
           download
-          className="inline-flex h-11 items-center gap-2 rounded-lg border border-muted-line/35 bg-surface/70 px-5 font-mono text-sm font-semibold text-ink-text transition-colors hover:border-orange/60 hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          className="btn-secondary"
         >
           <DownloadSimple size={17} weight="bold" />
           Download resume

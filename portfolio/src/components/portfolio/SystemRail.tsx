@@ -928,7 +928,7 @@ const SystemCluster = memo(function SystemCluster({
     <motion.section
       data-system-cluster={cluster.id}
       aria-label={cluster.title}
-      className="absolute z-[2] rounded-[1.2rem] border border-muted-line/14 bg-ink/60 p-3 shadow-[0_24px_70px_-52px_#000] backdrop-blur-[2px] xl:p-4"
+      className="absolute z-[2] rounded-[1.2rem] border border-muted-line/14 bg-ink/60 p-3 shadow-card backdrop-blur-[2px] xl:p-4"
       style={{
         ...alignedStyle(cluster.width, cluster.align),
         top,
@@ -1021,7 +1021,7 @@ const SystemNode = memo(function SystemNode({
     <div
       ref={registerRef}
       data-system-node={node.id}
-      className="relative min-w-0 overflow-hidden rounded-[0.7rem] border bg-panel shadow-[0_14px_34px_-28px_#000]"
+      className="relative min-w-0 overflow-hidden rounded-[0.7rem] border bg-panel shadow-node"
       style={{
         borderColor: active
           ? nodeBorder(node.kind)

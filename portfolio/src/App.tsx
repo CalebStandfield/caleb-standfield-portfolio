@@ -53,9 +53,9 @@ export default function App() {
           backgroundImage: `radial-gradient(${withAlpha("var(--color-grain)", 42)} 1px, transparent 1px)`,
           backgroundSize: "24px 24px",
           maskImage:
-            "radial-gradient(ellipse 90% 80% at 45% 32%, #000 55%, transparent 100%)",
+            "radial-gradient(ellipse 90% 80% at 45% 32%, black 55%, transparent 100%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 90% 80% at 45% 32%, #000 55%, transparent 100%)",
+            "radial-gradient(ellipse 90% 80% at 45% 32%, black 55%, transparent 100%)",
         }}
       />
 

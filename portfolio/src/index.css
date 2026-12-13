@@ -75,6 +75,9 @@ html {
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  /* Two drop shadows site-wide: large cards and panels, and small nodes. Black in both themes. */
+  --shadow-card: 0 30px 80px -44px black;
+  --shadow-node: 0 14px 34px -28px black;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -210,20 +213,23 @@ html {
 }
 
 @layer components {
-  .project-link {
-    @apply inline-flex items-center gap-2 rounded-lg border border-muted-line/25 bg-surface/40 px-4 py-2 font-mono text-xs text-ink-text transition-colors hover:border-orange/50 hover:text-orange;
+  /* The one button pair. Hover steps the box up 1px and shifts the fill or border; press sinks it 1px below rest at scale .985 (taste motion.md). */
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 font-mono text-[15px] font-medium whitespace-nowrap transition-[translate,scale,background-color,border-color,color] duration-150 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-px active:translate-y-px active:scale-[0.985] active:duration-[90ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange;
   }
 
-  .project-link--amber {
-    @apply border-amber/45 bg-amber/10 text-amber hover:border-amber/70 hover:text-amber;
+  .btn-primary {
+    @apply bg-orange text-on-orange hover:bg-[color-mix(in_oklch,var(--color-orange),var(--color-on-orange)_14%)];
   }
 
-  .project-link--emerald {
-    @apply border-emerald/45 bg-emerald/10 text-emerald hover:border-emerald/70 hover:text-emerald;
+  .btn-secondary {
+    @apply border border-muted-line/35 bg-surface/70 text-ink-text hover:border-orange/60 hover:text-orange;
   }
 
-  .resume-chip {
-    @apply rounded-md border border-muted-line/25 bg-ink/35 px-2.5 py-1.5 font-mono text-[0.66rem] text-muted-line;
+  /* Small labelled fact: tags, degree details. */
+  .chip {
+    @apply rounded-md border border-muted-line/25 bg-ink/35 px-2.5 py-1 font-mono text-[13px] text-muted-line;
   }
 }
 

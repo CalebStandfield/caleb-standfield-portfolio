@@ -90,7 +90,7 @@ export function ProfileHero() {
 
       <div className="mt-12">
         <motion.article
-          className="overflow-hidden rounded-2xl border border-orange/45 bg-panel shadow-[0_30px_80px_-44px_#000]"
+          className="overflow-hidden rounded-2xl border border-orange/45 bg-panel shadow-card"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.16 }}
