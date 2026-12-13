@@ -3,7 +3,7 @@ import { ArrowUpRight, GithubLogo, Globe } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import type { ProjectData } from "../portfolio.types";
 import { MediaCarousel } from "./MediaCarousel";
-import { TagCarousel } from "./TagCarousel";
+import { TagList } from "./TagList";
 
 // Shown when a project has no real tags yet, so every card keeps the same
 // layout. Replace by filling `tags` in profile.content.
@@ -49,7 +49,7 @@ export function ProjectCard({
         />
       </div>
 
-      <TagCarousel tags={tags} />
+      <TagList tags={tags} />
 
       <div className="@container flex flex-1 flex-col px-5 py-5 sm:px-6">
         <div className="space-y-3 font-mono text-[0.8rem] leading-6 text-muted-line">

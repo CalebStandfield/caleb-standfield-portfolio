@@ -1,13 +1,10 @@
 import { ArrowUpRight, DownloadSimple, FilePdf } from "@phosphor-icons/react";
-import { motion, useReducedMotion } from "motion/react";
 
 import { resume, site } from "@/content/profile.content";
 import { Highlight } from "./Highlight";
 import { SectionHeading } from "./SectionHeading";
 
 export function ResumeSection() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="resume"
@@ -21,13 +18,7 @@ export function ResumeSection() {
         systemAnchor="resume"
       />
 
-      <motion.div
-        className="mt-10 overflow-hidden rounded-2xl border border-muted-line/25 bg-surface/55"
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.45 }}
-      >
+      <div className="mt-10 overflow-hidden rounded-2xl border border-muted-line/25 bg-surface/55">
         <div className="border-b border-muted-line/20 p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-5">
             <div>
@@ -81,7 +72,7 @@ export function ResumeSection() {
             </p>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
         <a
