@@ -66,9 +66,10 @@ function Follow({ order, className, children }: { order: number; className?: str
 
 export function ProfileHero() {
   const reduceMotion = useReducedMotion();
+  // on a phone the struct starts folded so the hero fits one screen; it opens with one tap
   const { open, expanded, lineEls, caretEls, toggle } = useTypedCode(
     code,
-    true,
+    window.matchMedia("(min-width: 640px)").matches,
   );
 
   return (

@@ -1,5 +1,12 @@
-import { memo } from "react";
-import { GithubLogo, LinkedinLogo, Moon, Sun } from "@phosphor-icons/react";
+import { memo, useEffect, useState } from "react";
+import {
+  GithubLogo,
+  LinkedinLogo,
+  List,
+  Moon,
+  Sun,
+  X,
+} from "@phosphor-icons/react";
 
 import { ContactSection } from "@/components/portfolio/ContactSection";
 import { ProfileHero } from "@/components/portfolio/ProfileHero";
@@ -83,14 +90,44 @@ const PortfolioContent = memo(function PortfolioContent() {
   );
 });
 
+// Jumps to a section and keeps the URL on its path, for the nav and the phone menu.
+function goToSection(item: (typeof navigation)[number]) {
+  smoothScrollToElement(item.sectionId);
+  window.history.replaceState(null, "", item.path);
+}
+
+// Nav word: rests bare, a 1px line draws under it on hover, the active one keeps a 2px orange bar.
+const navWordClass = (active: boolean) =>
+  cn(
+    "relative py-1 font-mono text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-0.5 after:origin-left after:bg-current after:transition-transform after:duration-150 after:ease-[cubic-bezier(.2,.8,.2,1)] hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange",
+    active
+      ? "text-orange after:h-0.5 after:scale-x-100"
+      : "text-muted-line after:h-px after:scale-x-0 hover:after:scale-x-100",
+  );
+
+const iconButtonClass =
+  "flex size-11 items-center justify-center rounded-md text-muted-line transition-colors duration-150 hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-orange";
+
 function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [menuOpen]);
+
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-muted-line/15 bg-ink/78 backdrop-blur-xl">
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-muted-line/15 bg-ink">
       <div className="mx-auto flex h-[4.35rem] max-w-[1600px] items-center justify-between gap-5 px-4 sm:px-8">
         <a
           href="/"
           onClick={(event) => {
             event.preventDefault();
+            setMenuOpen(false);
             smoothScrollToY(0);
             window.history.replaceState(null, "", "/");
           }}
@@ -102,28 +139,25 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
           <span className="hidden text-muted-line xl:inline"> // CS @ Utah</span>
         </a>
 
-        <div className="flex items-center gap-5 lg:gap-7">
+        <div className="flex items-center gap-4 lg:gap-6">
           <div className="hidden items-center gap-5 sm:flex lg:gap-7">
             {navigation.map((item) => (
               <a
                 key={item.path}
                 href={item.path}
+                aria-current={activeStage === item.stage ? "location" : undefined}
                 onClick={(event) => {
                   event.preventDefault();
-                  smoothScrollToElement(item.sectionId);
-                  window.history.replaceState(null, "", item.path);
+                  goToSection(item);
                 }}
-                className={cn(
-                  "font-mono text-xs transition-colors hover:text-orange",
-                  activeStage === item.stage ? "text-orange" : "text-muted-line",
-                )}
+                className={navWordClass(activeStage === item.stage)}
               >
                 {item.label}
               </a>
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center">
             {socials.map(({ href, label, Icon }) => (
               <a
                 key={label}
@@ -132,15 +166,59 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
                 rel="noreferrer"
                 aria-label={label}
                 title={label}
-                className="text-muted-line transition-colors hover:text-orange"
+                className={cn(iconButtonClass, "hidden sm:flex")}
               >
                 <Icon size={22} weight="fill" />
               </a>
             ))}
             <ThemeToggle />
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="phone-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+              className={cn(iconButtonClass, "-mr-2 sm:hidden")}
+            >
+              {menuOpen ? <X size={22} weight="bold" /> : <List size={22} weight="bold" />}
+            </button>
           </div>
         </div>
       </div>
+
+      {menuOpen && (
+        <div
+          id="phone-menu"
+          className="fixed inset-x-0 top-[4.35rem] bottom-0 flex flex-col bg-ink px-4 pt-2 pb-8 sm:hidden"
+          onClick={() => setMenuOpen(false)}
+        >
+          {navigation.map((item) => (
+            <a
+              key={item.path}
+              href={item.path}
+              aria-current={activeStage === item.stage ? "location" : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                goToSection(item);
+              }}
+              className={cn(
+                "flex h-14 items-center border-b border-muted-line/15 font-mono text-lg",
+                activeStage === item.stage ? "text-orange" : "text-ink-text",
+              )}
+            >
+              {item.label}
+            </a>
+          ))}
+          <div className="mt-6 flex gap-2">
+            {socials.map(({ href, label, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-secondary flex-1">
+                <Icon size={18} weight="fill" />
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
@@ -155,7 +233,7 @@ function ThemeToggle() {
       onClick={toggle}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
-      className="text-muted-line transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+      className={iconButtonClass}
     >
       <Icon size={22} weight="fill" />
     </button>
