@@ -123,7 +123,7 @@ export function MediaCarousel({
       </div>
 
       {count > 1 && (
-        <div className="-mb-2 flex justify-center">
+        <div className="-mb-2 flex justify-center gap-2">
           {media.map((slide, i) => (
             <button
               key={slideKey(slide)}

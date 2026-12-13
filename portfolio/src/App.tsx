@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 
 import { ContactSection } from "@/components/portfolio/ContactSection";
+import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
 import { ProfileHero } from "@/components/portfolio/ProfileHero";
 import { ProjectSlots } from "@/components/portfolio/ProjectSlots";
 import { ResumeSection } from "@/components/portfolio/ResumeSection";
@@ -28,6 +29,7 @@ import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const navigation = [
+  { path: "/experience", sectionId: "experience", label: "Experience", stage: "experience" },
   { path: "/projects", sectionId: "projects", label: "Projects", stage: "projects" },
   { path: "/resume", sectionId: "resume", label: "Resume", stage: "resume" },
   { path: "/contact", sectionId: "contact", label: "Contact", stage: "contact" },
@@ -83,6 +85,7 @@ const PortfolioContent = memo(function PortfolioContent() {
   return (
     <div className="relative min-w-0" data-portfolio-content>
       <ProfileHero />
+      <ExperienceSection />
       <ProjectSlots />
       <ResumeSection />
       <ContactSection />

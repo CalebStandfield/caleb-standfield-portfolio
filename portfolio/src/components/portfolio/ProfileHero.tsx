@@ -1,4 +1,4 @@
-import { ArrowDown, CaretDown, FilePdf } from "@phosphor-icons/react";
+import { ArrowDown, ArrowUpRight, CaretDown, FilePdf } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -103,8 +103,9 @@ export function ProfileHero() {
           <ArrowDown size={17} weight="bold" />
         </a>
         <a href={site.resumeUrl} target="_blank" rel="noreferrer" className="btn-secondary">
-          Read the resume
           <FilePdf size={17} weight="bold" />
+          Read the resume
+          <ArrowUpRight size={15} weight="bold" />
         </a>
       </Follow>
 

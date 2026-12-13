@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { stageForPath } from "./portfolio.routes";
+import { portfolioStages, stageForPath } from "./portfolio.routes";
 import type { PortfolioStage } from "./portfolio.types";
-
-const stages: PortfolioStage[] = ["hero", "projects", "resume", "contact"];
 
 export function usePortfolioStage(): PortfolioStage {
   // Seed from the URL so a deep link starts on the right stage before the
@@ -13,7 +11,7 @@ export function usePortfolioStage(): PortfolioStage {
   );
 
   useEffect(() => {
-    const sections = stages
+    const sections = portfolioStages
       .map((stage) => document.querySelector<HTMLElement>(`[data-stage="${stage}"]`))
       .filter((section): section is HTMLElement => section !== null);
 

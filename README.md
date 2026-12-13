@@ -79,8 +79,7 @@ preset is Vite (build output is `dist/`).
 
 ## Current status
 
-The portfolio uses a content-first, single-page layout with profile, projects,
-resume, and contact sections. At desktop widths, a fictional reference
+The portfolio uses a content-first, single-page layout with profile, experience, projects, resume, and contact sections. At desktop widths, a fictional reference
 architecture runs beside the page content. Three structured scenes cover
 ingress, application and data, and delivery and operations. Expandable code
 nodes mix grouped and standalone arrangements, while obstacle-aware connections

@@ -17,7 +17,7 @@ export function SectionHeading({
         {title}
       </h2>
       {description && (
-        <p className="mt-4 max-w-xl text-base leading-7 text-muted-line sm:text-lg">
+        <p className="mt-4 max-w-xl text-base leading-7 text-ink-text sm:text-lg">
           {description}
         </p>
       )}

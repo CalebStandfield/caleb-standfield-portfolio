@@ -37,6 +37,7 @@ import type {
 
 export const stageScene: Record<PortfolioStage, SystemScene> = {
   hero: "ingress",
+  experience: "ingress",
   projects: "application",
   resume: "operations",
   contact: "operations",

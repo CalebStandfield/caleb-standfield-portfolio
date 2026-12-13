@@ -1,7 +1,6 @@
 import { ArrowUpRight, DownloadSimple, FilePdf } from "@phosphor-icons/react";
 
-import { copy, experience, resume, site } from "@/content/profile.content";
-import { Highlight } from "./Highlight";
+import { copy, resume, site } from "@/content/profile.content";
 import { SectionHeading } from "./SectionHeading";
 
 export function ResumeSection() {
@@ -49,24 +48,6 @@ export function ResumeSection() {
         </div>
 
         <div className="divide-y divide-muted-line/15">
-          {experience.map((job) => (
-            <div key={job.company} className="grid gap-3 p-4 sm:grid-cols-[9rem_1fr] sm:p-6">
-              <h3 className="font-mono text-[13px] font-medium text-orange">
-                Work experience
-              </h3>
-              <div>
-                <p className="text-base leading-7 text-ink-text">
-                  <Highlight>{job.company}</Highlight>, {job.role}
-                  <span className="text-muted-line">, {job.dates}</span>
-                </p>
-                <ul className="mt-3 list-disc space-y-2 pl-4 text-base leading-7 text-ink-text marker:text-muted-line">
-                  {job.highlights.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
           {resume.skills.map((group) => (
             <div
               key={group.label}

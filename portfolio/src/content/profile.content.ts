@@ -56,6 +56,9 @@ export const copy = {
     title: "Caleb Standfield, full stack software engineer.",
     lead: "New grad, University of Utah, Dec 2026. Prev. Software Engineer Intern at Adobe, where I built an LLM pipeline that migrates analytics code to the Web SDK.",
   },
+  experience: {
+    title: "Experience",
+  },
   projects: {
     title: "Projects",
     intro: "Cadenza (an Apple Music app), an HTTP server in Rust, a C++ blackjack engine, and a Vim trainer.",

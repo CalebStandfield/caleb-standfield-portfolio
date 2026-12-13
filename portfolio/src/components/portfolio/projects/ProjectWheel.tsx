@@ -90,7 +90,7 @@ export function ProjectWheel<T>({
       <motion.div
         {...bind}
         tabIndex={0}
-        className="grid grid-cols-1 touch-pan-y overflow-x-clip py-2 @container [--card-w:0.86] [--wheel-r:calc(100cqw*var(--card-w)*var(--wheel-radius))] mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange sm:[--card-w:0.72] xl:[--card-w:0.66]"
+        className="grid grid-cols-1 touch-pan-y overflow-x-clip py-2 @container [--card-w:0.92] [--wheel-r:calc(100cqw*var(--card-w)*var(--wheel-radius))] mask-[linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange sm:[--card-w:0.72] xl:[--card-w:0.66]"
         style={
           {
             perspective: PERSPECTIVE,

@@ -7,7 +7,7 @@ One system for the whole site. Tokens live in `portfolio/src/index.css`; compone
 - Tailwind's 4px scale only, from this set: 1, 2, 3, 4, 6, 8, 12, 16, 24, 32 (4 to 128px). No arbitrary `p-[13px]`, `gap-[18px]`.
 - Heading to its content: 48px (`mt-12`), 32px under 640px.
 - Cards in a row: 24px apart (`gap-6`), 12px on a phone.
-- Section padding: 120px top, 72px bottom at desktop; 96 and 48 on a phone. Set it once on a shared section wrapper, not per section.
+- Section padding: the `.section` class in `index.css`, 128px top and 96px bottom from 640px up, 96 and 64 on a phone. Every content section uses it; the hero has its own, and contact keeps the top and ends on its footer (`layout.md`).
 
 ## Type
 

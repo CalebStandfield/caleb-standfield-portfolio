@@ -37,6 +37,7 @@ Do not bring in new dependencies without explicit permission.
   `robots.txt`, and `sitemap.xml` (dev middleware + emitted on build) and injects
   JSON-LD and an `llms.txt` link into `index.html`. Do not add static copies of
   these files to `public/`; they would shadow the generated ones.
+- Sections and stages: `portfolio.routes.ts` owns `PortfolioStage` and `portfolioStages`, the ordered list of sections (hero, experience, projects, resume, contact) that the scroll tracker walks. A new section needs an entry there (path, section id), a `stageScene` in `portfolio.config.ts`, a default in `DEFAULT_STAGE_POSITIONS` in `SystemRail.tsx`, a nav entry in `App.tsx`, and a `data-stage` plus `SectionHeading systemAnchor` on the section.
 - Static assets (resume PDF, images) live in `public/` and are served from `/`.
 - Images: `scripts/optimize-images.mjs` (`npm run images`, needs `cwebp` +
   macOS `sips`) turns every png/jpg in `public/` (except `og.png`) into WebP

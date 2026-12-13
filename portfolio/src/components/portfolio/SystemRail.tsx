@@ -68,7 +68,8 @@ interface Pulse {
 
 const DEFAULT_STAGE_POSITIONS: Record<PortfolioStage, number> = {
   hero: 128,
-  projects: 1380,
+  experience: 1000,
+  projects: 1700,
   resume: 2700,
   contact: 3700,
 };
@@ -983,9 +984,9 @@ const SystemCluster = memo(function SystemCluster({
           {cluster.order}
         </span>
         <div className="min-w-0">
-          <h2 className="truncate text-[13px] font-medium text-ink-text">
+          <p className="truncate text-[13px] font-medium text-ink-text">
             {cluster.title}
-          </h2>
+          </p>
           <p className="mt-0.5 truncate text-[11px] text-muted-line">
             {cluster.subtitle}
           </p>
