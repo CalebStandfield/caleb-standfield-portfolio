@@ -34,7 +34,7 @@ export function ProjectCard({
         </span>
       </header>
 
-      <div className="border-b border-muted-line/20 p-4 [--media-h:20rem] sm:[--media-h:22rem] xl:[--media-h:26rem]">
+      <div className="border-b border-muted-line/20 px-4 pt-4 pb-2 [--media-h:19rem] sm:[--media-h:21rem] xl:[--media-h:22rem]">
         <MediaCarousel
           media={project.media}
           title={project.title}

@@ -41,6 +41,7 @@ import type {
   SystemScene,
   TrafficScenario,
 } from "./portfolio.types";
+import { warnRailOverlaps } from "./railOverlap";
 import { keepIfSame } from "./sameLayout";
 import { useTypedCode } from "./useTypedCode";
 
@@ -460,6 +461,13 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
   useLayoutEffect(() => {
     measure();
   }, [measure, stagePositions]);
+
+  // dev only: once the layout has settled, warn if hand-tuned offsets made two rail boxes collide
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const id = window.setTimeout(() => railRef.current && warnRailOverlaps(railRef.current), 800);
+    return () => window.clearTimeout(id);
+  }, [stagePositions]);
 
   const registerNode = useCallback(
     (id: string) => (element: HTMLDivElement | null) => {

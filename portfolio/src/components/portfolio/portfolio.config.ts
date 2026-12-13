@@ -99,7 +99,7 @@ export const systemClusters: SystemClusterData[] = [
     order: "03",
     title: "Delivery + operations",
     subtitle: "supply chain / runtime / reliability",
-    offset: 50,
+    offset: 130,
     width: 86,
     align: "center",
     rowGap: 56,

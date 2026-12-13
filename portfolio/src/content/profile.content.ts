@@ -126,7 +126,10 @@ export const projectSlots: ProjectData[] = [
     status: "in_progress",
     title: "Web Server",
     summary:
-      "Multithreaded HTTP server built from scratch in Rust. Thread pooling and concurrency primitives handle requests, with async I/O and low-latency static file serving. Currently load testing on physical hardware to see how it holds up under concurrent load. Results coming soon.",
+      "Multithreaded HTTP server written from scratch in Rust, with a thread pool, async I/O, and static file serving.",
+    details: [
+      "Now load testing it on physical hardware to see how it holds up under concurrent load.",
+    ],
     tags: [
       "Rust",
       "Concurrency",
@@ -143,7 +146,10 @@ export const projectSlots: ProjectData[] = [
     status: "complete",
     title: "blackjack",
     summary:
-      "Complete blackjack game engine built from scratch in C++ and Qt, with AI-controlled opponents. Object-oriented design and a finite state machine manage game state transitions and event handling. Built on a six-person team following agile practices with daily scrum meetings.",
+      "Blackjack game engine in C++ and Qt with AI opponents, built on a six person team.",
+    details: [
+      "A finite state machine drives the game flow and event handling. We ran it as an agile team with daily scrums.",
+    ],
     tags: [
       "C++",
       "Qt",
@@ -161,7 +167,6 @@ export const projectSlots: ProjectData[] = [
       { type: "image", src: "/blackjack/blackjack_won.png" },
       { type: "image", src: "/blackjack/blackjack_lost.png" },
     ],
-    // Placeholders. Drop either field to hide that button.
     repositoryUrl:
       "https://github.com/CalebStandfield/full-blackjack-game-engine-with-UI",
   },
@@ -170,7 +175,10 @@ export const projectSlots: ProjectData[] = [
     status: "complete",
     title: "learn-vim",
     summary:
-      "An interactive Vim trainer built around real edits, not quizzes. Transform text and/or code in as few keystrokes as you can, with instant feedback and par scores to beat. Used for an organization lunch and learn, as a Vim refresher and a talk on how to keep using Vim in the age of AI.",
+      "Interactive Vim trainer. Transform text or code in as few keystrokes as you can, with instant feedback and par scores to beat.",
+    details: [
+      "I used it for an org lunch and learn, as a Vim refresher and a talk on how to keep using Vim in the age of AI.",
+    ],
     tags: [
       "JavaScript",
       "React",
@@ -185,7 +193,6 @@ export const projectSlots: ProjectData[] = [
       { type: "image", src: "/learn-vim/learn-vim-arena.png" },
       { type: "image", src: "/learn-vim/learn-vim-solved.png" },
     ],
-    // Placeholders. Drop either field to hide that button.
     demoUrl: "https://learn-vim-ruddy.vercel.app/",
   },
 ];
