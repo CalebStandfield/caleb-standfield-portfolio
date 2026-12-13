@@ -30,7 +30,7 @@ export function ContactSection() {
         systemAnchor="contact"
       />
 
-      <div className="mt-8 sm:mt-12 grid gap-3">
+      <div className="section-body grid gap-3">
         {links.map(({ label, value, href, Icon }) => (
           <a
             key={label}

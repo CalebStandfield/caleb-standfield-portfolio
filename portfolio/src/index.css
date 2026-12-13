@@ -234,6 +234,11 @@ html {
     @apply scroll-mt-0 pt-24 pb-16 sm:pt-32 sm:pb-24;
   }
 
+  /* Gap from a section heading to what follows: 32px on a phone, 48px from 640px up. */
+  .section-body {
+    @apply mt-8 sm:mt-12;
+  }
+
   /* Small labelled fact: tags, degree details. */
   .chip {
     @apply rounded-md border border-muted-line/25 bg-ink/35 px-3 py-1 font-mono text-[13px] text-muted-line;

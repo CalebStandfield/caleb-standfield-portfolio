@@ -16,7 +16,7 @@ export function ProjectSlots() {
         systemAnchor="projects"
       />
 
-      <div className="mt-8 sm:mt-12">
+      <div className="section-body">
         <ProjectWheel
           items={projectSlots}
           getKey={(project) => project.id}

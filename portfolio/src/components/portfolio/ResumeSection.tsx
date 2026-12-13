@@ -15,7 +15,7 @@ export function ResumeSection() {
         systemAnchor="resume"
       />
 
-      <div className="mt-8 sm:mt-12 overflow-hidden rounded-2xl border border-muted-line/25 bg-surface/55">
+      <div className="section-body overflow-hidden rounded-2xl border border-muted-line/25 bg-surface/55">
         <div className="border-b border-muted-line/20 p-4 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div>
