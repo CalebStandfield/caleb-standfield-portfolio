@@ -40,6 +40,13 @@ const under = (floor) => (line) => {
   return hits;
 };
 
+// Spacing scale (system.md, Spacing): Tailwind steps 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, plus 0, px and the 0.5 hairline.
+const SPACING_STEPS = new Set(["0", "px", "0.5", "1", "2", "3", "4", "6", "8", "12", "16", "24", "32"]);
+const offScale = (line) =>
+  [...line.matchAll(/(?<![\w-])-?(?:p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|gap-x|gap-y|space-x|space-y)-(\d+(?:\.\d+)?)(?![\w.\]])/g)]
+    .filter((m) => !SPACING_STEPS.has(m[1]))
+    .map((m) => m[0]);
+
 // Diagrams (the system rail) are pictures of a system; their labels have their own, lower floor (system.md, Type).
 const DIAGRAM = /(^|\/)SystemRail\.tsx$/;
 
@@ -71,6 +78,13 @@ export const rules = [
     files: { test: (p) => NOT_SHADCN(STYLES).test(p) && !DIAGRAM.test(p) },
     test: under(13),
     message: "text under 13px. Use text-[13px] (label) or larger.",
+  },
+  {
+    id: "off-scale-spacing",
+    severity: "warn",
+    files: { test: (p) => NOT_SHADCN(STYLES).test(p) && !DIAGRAM.test(p) },
+    test: offScale,
+    message: "spacing off the scale. Use 1, 2, 3, 4, 6, 8, 12, 16, 24 or 32.",
   },
   {
     id: "diagram-text",

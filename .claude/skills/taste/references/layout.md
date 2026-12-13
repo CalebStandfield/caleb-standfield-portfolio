@@ -13,17 +13,17 @@ Screens, edges, the grid, and the hero. The look comes from heights, padding, an
 The judge is a screenshot at `scrollY = k * viewport height`. Each one should show one section.
 
 - **The hero** fills exactly the first screen (`min-h-svh`, minus the nav). Nothing of the next section shows at 1440x900, 1024x768, 820x1180, 768x1024, or 390x844.
-- **Every other section** holds one or two screens of content. Content height c (heading top to last content bottom) at 1440x900, where one screen holds about 708px:
+- **Every other section** is at least one screen and at most two, and its height comes from its content, never from padding added to hit a number. Content height c (heading top to last content bottom) at 1440x900, where one screen holds about 708px:
 
 | c | Do |
 |---|---|
 | under 360 | merge into the section above, or give it its picture |
 | 360 to 495 | one screen, but it is thin: add the picture it lacks |
-| 495 to 708 | one screen |
-| 708 to 1320 | no clean fit: cut to 708, or split into two sections each with its own h2 |
-| 1320 to 1608 | two screens |
-| over 1608 | split |
+| 495 to 1320 | fine; the section's bottom padding keeps the next heading off a screen that still shows a cut card |
+| over 1320 | cut or split into two sections, each with its own h2 |
 
+- **The last section** (contact) may end short of a screen. It ends on the footer, never on empty space pushed in to fill the screen.
+- **No card taller than a screen.** Any single card (a project card, the hero card) fits in one screen under the nav (830px at 1440x900) so it can be seen whole.
 - **Top aligned.** The h2 is the first content, the section's top padding under the section top. Never center content vertically in a tall box.
 - **Fill.** A short block (a quote, a facts row, the contact links) merges into the section above as its last element. No strip sections.
 - **Separation** by a ground change or space, never by rules or shadows between sections.

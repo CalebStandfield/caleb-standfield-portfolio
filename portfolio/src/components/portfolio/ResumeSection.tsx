@@ -1,6 +1,6 @@
 import { ArrowUpRight, DownloadSimple, FilePdf } from "@phosphor-icons/react";
 
-import { copy, resume, site } from "@/content/profile.content";
+import { copy, experience, resume, site } from "@/content/profile.content";
 import { Highlight } from "./Highlight";
 import { SectionHeading } from "./SectionHeading";
 
@@ -9,7 +9,7 @@ export function ResumeSection() {
     <section
       id="resume"
       data-stage="resume"
-      className="scroll-mt-0 py-24 sm:py-28 lg:py-32"
+      className="section"
     >
       <SectionHeading
         title={copy.resume.title}
@@ -17,14 +17,14 @@ export function ResumeSection() {
         systemAnchor="resume"
       />
 
-      <div className="mt-10 overflow-hidden rounded-2xl border border-muted-line/25 bg-surface/55">
-        <div className="border-b border-muted-line/20 p-5 sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-5">
+      <div className="mt-12 overflow-hidden rounded-2xl border border-muted-line/25 bg-surface/55">
+        <div className="border-b border-muted-line/20 p-4 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-6">
             <div>
               <p className="font-heading text-xl font-semibold text-ink-text">
                 {resume.education.school}
               </p>
-              <p className="mt-1 text-lg text-orange">
+              <p className="mt-1 text-lg text-ink-text">
                 {resume.education.degree}
               </p>
             </div>
@@ -33,7 +33,7 @@ export function ResumeSection() {
             </p>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2">
             {resume.education.details.map((detail) => (
               <span key={detail} className="chip text-ink-text">
                 {detail}
@@ -49,27 +49,37 @@ export function ResumeSection() {
         </div>
 
         <div className="divide-y divide-muted-line/15">
+          {experience.map((job) => (
+            <div key={job.company} className="grid gap-3 p-4 sm:grid-cols-[9rem_1fr] sm:p-6">
+              <h3 className="font-mono text-[13px] font-medium text-orange">
+                Work experience
+              </h3>
+              <div>
+                <p className="text-base leading-7 text-ink-text">
+                  <Highlight>{job.company}</Highlight>, {job.role}
+                  <span className="text-muted-line">, {job.dates}</span>
+                </p>
+                <ul className="mt-3 list-disc space-y-2 pl-4 text-base leading-7 text-ink-text marker:text-muted-line">
+                  {job.highlights.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
           {resume.skills.map((group) => (
             <div
               key={group.label}
-              className="grid gap-3 p-5 sm:grid-cols-[9rem_1fr] sm:p-6"
+              className="grid gap-3 p-4 sm:grid-cols-[9rem_1fr] sm:p-6"
             >
               <h3 className="font-mono text-[13px] font-medium text-orange">
                 {group.label}
               </h3>
-              <p className="text-base leading-7 text-ink-text/80">
+              <p className="text-base leading-7 text-ink-text">
                 {group.values.join(" / ")}
               </p>
             </div>
           ))}
-          <div className="grid gap-3 p-5 sm:grid-cols-[9rem_1fr] sm:p-6">
-            <h3 className="font-mono text-[13px] font-medium text-orange">
-              Work experience
-            </h3>
-            <p className="text-base leading-7 text-ink-text/80">
-              <Highlight>{resume.work}</Highlight>
-            </p>
-          </div>
         </div>
       </div>
 
@@ -81,7 +91,7 @@ export function ResumeSection() {
           className="btn-primary"
         >
           <FilePdf size={17} weight="bold" />
-          Read the PDF
+          Read the resume
           <ArrowUpRight size={15} weight="bold" />
         </a>
         <a
@@ -90,7 +100,7 @@ export function ResumeSection() {
           className="btn-secondary"
         >
           <DownloadSimple size={17} weight="bold" />
-          Download the PDF
+          Download the resume
         </a>
       </div>
     </section>

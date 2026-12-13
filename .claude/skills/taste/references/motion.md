@@ -23,6 +23,7 @@ All motion through `motion/react` or CSS transitions. Every value below is a tok
 | image | 600ms in, 400ms out | photo zoom inside its frame |
 | panel | 200ms open, 120ms close | menus, sheets |
 | slide | 240ms | an indicator travelling |
+| media swap | 400ms, in-out | a carousel slide or a phone screen changing on click |
 | loop cycle | 2.5 to 4s (3.2s default) | a repeating visual inside a card or the rail |
 
 Curves:

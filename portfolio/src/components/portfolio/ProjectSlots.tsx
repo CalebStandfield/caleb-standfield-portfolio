@@ -8,7 +8,7 @@ export function ProjectSlots() {
     <section
       id="projects"
       data-stage="projects"
-      className="scroll-mt-0 py-24 sm:py-28 lg:pt-32 lg:pb-48"
+      className="section"
     >
       <SectionHeading
         title={copy.projects.title}
@@ -16,7 +16,7 @@ export function ProjectSlots() {
         systemAnchor="projects"
       />
 
-      <div className="mt-10">
+      <div className="mt-12">
         <ProjectWheel
           items={projectSlots}
           getKey={(project) => project.id}

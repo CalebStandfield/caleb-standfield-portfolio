@@ -75,9 +75,9 @@ html {
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  /* Two drop shadows site-wide: large cards and panels, and small nodes. Black in both themes. */
-  --shadow-card: 0 30px 80px -44px black;
-  --shadow-node: 0 14px 34px -28px black;
+  /* Two drop shadows site-wide: large cards and panels, and small nodes. Their color is --shadow-ink, black at night and a soft warm brown by day. */
+  --shadow-card: 0 30px 80px -44px var(--shadow-ink);
+  --shadow-node: 0 14px 34px -28px var(--shadow-ink);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -164,7 +164,7 @@ html {
   --surface: #11151C;
   --panel: #0E1116;
   --ink-text: #BFBDB6;
-  --muted-line: #565B66;
+  --muted-line: #808693;
   --grain: #967C60;
   --amber: #E6B450;
   --yellow: #F8D050;
@@ -175,6 +175,7 @@ html {
   --violet: #B79CFF;
   --syntax-func: #D7D3CC;
   --syntax-punct: #736F6A;
+  --shadow-ink: black;
 }
 
 /* Day: warm paper, dark ink, accents darkened to read on a light page. */
@@ -196,6 +197,7 @@ html {
   --violet: #7B5CC4;
   --syntax-func: #3B3732;
   --syntax-punct: #8A8279;
+  --shadow-ink: rgb(70 50 30 / 0.35);
 }
 
 @layer base {
@@ -216,7 +218,7 @@ html {
   /* The one button pair. Hover steps the box up 1px and shifts the fill or border; press sinks it 1px below rest at scale .985 (taste motion.md). */
   .btn-primary,
   .btn-secondary {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 font-mono text-[15px] font-medium whitespace-nowrap transition-[translate,scale,background-color,border-color,color] duration-150 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-px active:translate-y-px active:scale-[0.985] active:duration-[90ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange;
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 font-mono text-[15px] font-medium whitespace-nowrap transition-[translate,scale,background-color,border-color,color] duration-150 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-px active:translate-y-px active:scale-[0.985] active:duration-[90ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange;
   }
 
   .btn-primary {
@@ -227,9 +229,14 @@ html {
     @apply border border-muted-line/35 bg-surface/70 text-ink-text hover:border-orange/60 hover:text-orange;
   }
 
+  /* Content sections after the hero: one top and bottom padding for all of them. */
+  .section {
+    @apply scroll-mt-0 pt-24 pb-16 sm:pt-32 sm:pb-24;
+  }
+
   /* Small labelled fact: tags, degree details. */
   .chip {
-    @apply rounded-md border border-muted-line/25 bg-ink/35 px-2.5 py-1 font-mono text-[13px] text-muted-line;
+    @apply rounded-md border border-muted-line/25 bg-ink/35 px-3 py-1 font-mono text-[13px] text-muted-line;
   }
 }
 

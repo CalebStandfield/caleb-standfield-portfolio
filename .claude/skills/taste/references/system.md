@@ -44,7 +44,13 @@ Geist Variable for text and headings, Geist Mono for code, labels, and anything 
 
 ## Radius
 
-One family, from `--radius` (10px): `rounded-sm` controls, `rounded-md` panels and chips, `rounded-lg` cards, frames, and media. A window or app frame takes one radius with a 1px line. Never mix sharp and round on the same kind of element.
+One family, all from `--radius` (10px), in three steps by size of the thing:
+
+- `rounded-2xl`: large cards and panels (the hero card, project cards, the resume card, rail clusters).
+- `rounded-xl`: small cards and frames (contact links, rail nodes, an empty media frame).
+- `rounded-lg` and `rounded-md`: controls and chips (buttons, icon tiles, tags), and media inside a card.
+
+Never an arbitrary radius (`rounded-[0.7rem]`). Never mix sharp and round on the same kind of element. A device frame (the phone) keeps its own physical radius.
 
 ## Buttons and links
 

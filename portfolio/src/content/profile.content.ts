@@ -42,7 +42,7 @@ export const site = {
   url: "https://calebstandfield.dev",
   title: "Software Engineer Portfolio",
   tagline:
-    "New grad software engineer (Dec 2026), full stack + ML. Software Engineer Intern at Adobe in summer 2026, built an LLM code migration pipeline. University of Utah: B.S. Computer Science (AI track), Japanese minor, Data Science Certificate.",
+    "New grad software engineer (Dec 2026), full stack. Software Engineer Intern at Adobe in summer 2026, built an LLM code migration pipeline. University of Utah: B.S. Computer Science (AI track), Japanese minor, Data Science Certificate.",
   // Paragraphs, rendered in order.
   about: [
     "I'm a full-stack engineer with a backend and systems lean, and I've owned LLM features at Adobe and on my capstone. At Adobe I built an end-to-end LLM code migration pipeline that moves AppMeasurement analytics code to the Web SDK, from ingest through deterministic and LLM translation to writeback. On Cadenza, my capstone Apple Music companion app, I own LLM song tagging from the backend service to the mobile UI. On the systems side, I built Cadenza's transactional event ingestion with dedup so retries don't double count, and I'm writing a multithreaded HTTP server from scratch in Rust.",
@@ -144,7 +144,7 @@ export const projectSlots: ProjectData[] = [
   {
     id: "blackjack",
     status: "complete",
-    title: "blackjack",
+    title: "Blackjack",
     summary:
       "Blackjack game engine in C++ and Qt with AI opponents, built on a six person team.",
     details: [
@@ -173,7 +173,7 @@ export const projectSlots: ProjectData[] = [
   {
     id: "learn-vim",
     status: "complete",
-    title: "learn-vim",
+    title: "Learn Vim",
     summary:
       "Interactive Vim trainer. Transform text or code in as few keystrokes as you can, with instant feedback and par scores to beat.",
     details: [

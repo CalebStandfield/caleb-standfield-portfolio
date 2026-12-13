@@ -122,7 +122,7 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-muted-line/15 bg-ink">
-      <div className="mx-auto flex h-[4.35rem] max-w-[1600px] items-center justify-between gap-5 px-4 sm:px-8">
+      <div className="mx-auto flex h-[4.35rem] max-w-[1600px] items-center justify-between gap-6 px-4 sm:px-8">
         <a
           href="/"
           onClick={(event) => {
@@ -131,7 +131,7 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
             smoothScrollToY(0);
             window.history.replaceState(null, "", "/");
           }}
-          className="min-w-0 font-mono text-sm tracking-wide sm:text-base"
+          className="flex h-11 min-w-0 items-center font-mono text-sm tracking-wide sm:text-base"
         >
           <span className="text-orange">caleb</span>
           <span className="text-muted-line">::</span>
@@ -140,7 +140,7 @@ function Navigation({ activeStage }: { activeStage: PortfolioStage }) {
         </a>
 
         <div className="flex items-center gap-4 lg:gap-6">
-          <div className="hidden items-center gap-5 sm:flex lg:gap-7">
+          <div className="hidden items-center gap-6 sm:flex lg:gap-8">
             {navigation.map((item) => (
               <a
                 key={item.path}

@@ -15,7 +15,7 @@ import { DeviceFrame } from "./DeviceFrame";
 import { mediaBox } from "./mediaBox";
 import { MediaVideo } from "./MediaVideo";
 
-const SLIDE_S = 0.5; // slide transition length
+const SLIDE_S = 0.4; // slide transition length, the taste media swap token
 
 // dir 1 = forward: new slide enters from the right, old one leaves left.
 // dir -1 mirrors it for the back arrow and earlier dots.
@@ -65,7 +65,7 @@ export function MediaCarousel({
 
   if (!count) {
     return (
-      <div className="flex h-(--media-h) w-full flex-col items-center justify-center rounded-xl border border-dashed border-muted-line/30 text-muted-line/65">
+      <div className="flex h-(--media-h) w-full flex-col items-center justify-center rounded-xl border border-dashed border-muted-line/30 text-muted-line">
         <ImageSquare size={32} weight="thin" />
         <span className="mt-2 font-mono text-[13px]">No media yet</span>
       </div>
@@ -86,7 +86,7 @@ export function MediaCarousel({
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: SLIDE_S, ease: [0.32, 0.72, 0, 1] }}
+              transition={{ duration: SLIDE_S, ease: [0.65, 0, 0.35, 1] }}
               className="col-start-1 row-start-1 flex w-full items-center justify-center gap-2"
             >
               <Slide
@@ -123,7 +123,7 @@ export function MediaCarousel({
       </div>
 
       {count > 1 && (
-        <div className="mt-1 flex justify-center">
+        <div className="-mb-2 flex justify-center">
           {media.map((slide, i) => (
             <button
               key={slideKey(slide)}
@@ -131,7 +131,7 @@ export function MediaCarousel({
               aria-label={`Go to media ${i + 1}`}
               onClick={() => go(i, i < index ? -1 : 1)}
               aria-current={i === index}
-              className="group/dot flex size-7 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange"
+              className="group/dot flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange"
             >
               <span
                 className={cn(

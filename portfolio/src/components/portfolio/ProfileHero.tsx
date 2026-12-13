@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 import { highlightLines } from "@/components/hero/codeHighlight";
-import { copy } from "@/content/profile.content";
+import { copy, site } from "@/content/profile.content";
 import { cn } from "@/lib/utils";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { useTypedCode } from "./useTypedCode";
@@ -34,7 +34,7 @@ const FOLLOW_GAP_S = 0.06;
 function ProfilePortrait() {
   return (
     <div className="size-36 shrink-0 sm:size-40 xl:size-48">
-      <div className="size-full rounded-full border border-orange/50 p-1.5">
+      <div className="size-full rounded-full border border-orange/50 p-2">
         <div className="size-full overflow-hidden rounded-full border border-muted-line/30 bg-surface">
           <ResponsiveImage
             src={PORTRAIT_SRC}
@@ -66,20 +66,19 @@ function Follow({ order, className, children }: { order: number; className?: str
 
 export function ProfileHero() {
   const reduceMotion = useReducedMotion();
-  // on a phone the struct starts folded so the hero fits one screen; it opens with one tap
   const { open, expanded, lineEls, caretEls, toggle } = useTypedCode(
     code,
-    window.matchMedia("(min-width: 640px)").matches,
+    true,
   );
 
   return (
     <section
       id="home"
       data-stage="hero"
-      className="flex min-h-svh scroll-mt-24 flex-col pt-28 pb-16 lg:pt-32"
+      className="flex min-h-svh scroll-mt-24 flex-col pt-24 pb-8 sm:pt-32 sm:pb-16"
     >
       <h1
-        className="max-w-3xl overflow-hidden pb-1 font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-ink-text sm:text-5xl xl:text-6xl"
+        className="max-w-3xl overflow-hidden pb-1 font-heading text-4xl font-medium leading-[1.06] tracking-[-0.035em] text-ink-text sm:text-5xl xl:text-[4rem]"
         data-system-anchor="hero"
       >
         <motion.span
@@ -93,32 +92,41 @@ export function ProfileHero() {
       </h1>
 
       <Follow order={0}>
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-text/80">
+        <p className="mt-6 max-w-2xl text-lg leading-7 text-ink-text">
           {copy.hero.lead}
         </p>
       </Follow>
 
-      <Follow order={1} className="mt-8 flex flex-wrap gap-3">
+      <Follow order={1} className="mt-8 flex flex-col gap-3 sm:flex-row">
         <a href="#projects" className="btn-primary">
           See projects
           <ArrowDown size={17} weight="bold" />
         </a>
-        <a href="#resume" className="btn-secondary">
+        <a href={site.resumeUrl} target="_blank" rel="noreferrer" className="btn-secondary">
           Read the resume
           <FilePdf size={17} weight="bold" />
         </a>
       </Follow>
 
       <motion.article
-        className="mt-10 overflow-hidden rounded-2xl border border-orange/45 bg-panel shadow-card"
+        className="mt-12 overflow-hidden rounded-2xl border border-muted-line/25 bg-panel shadow-card"
         initial={reduceMotion ? false : { scale: 0.98 }}
         animate={{ scale: 1 }}
         transition={{ duration: 0.9, ease: ENTER_EASE }}
       >
-        <header className="flex items-center justify-between gap-4 border-b border-muted-line/20 px-4 py-3 sm:px-5">
-          <p className="font-mono text-sm font-medium text-ink-text">
-            profile.rs
-          </p>
+        <header className="flex items-center justify-between gap-4 border-b border-muted-line/20 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            {/* on a phone the portrait moves up here, so the struct gets the card's width */}
+            <ResponsiveImage
+              src={PORTRAIT_SRC}
+              alt=""
+              sizes="2.5rem"
+              className="size-10 rounded-full border border-orange/50 object-cover object-[50%_30%] sm:hidden"
+            />
+            <p className="font-mono text-sm font-medium text-ink-text">
+              profile.rs
+            </p>
+          </div>
           <button
             type="button"
             onClick={toggle}
@@ -146,7 +154,9 @@ export function ProfileHero() {
 
         {/* portrait and the struct sit side by side on sm+; only the struct folds */}
         <div className="flex flex-col items-center gap-6 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8">
-          <ProfilePortrait />
+          <div className="hidden sm:block">
+            <ProfilePortrait />
+          </div>
 
           <div
             id="profile-struct"

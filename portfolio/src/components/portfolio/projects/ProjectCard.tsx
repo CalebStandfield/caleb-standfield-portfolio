@@ -19,7 +19,7 @@ export function ProjectCard({
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-muted-line/25 bg-surface shadow-card">
-      <header className="flex items-center justify-between gap-4 border-b border-muted-line/20 px-5 py-3.5 sm:px-6">
+      <header className="flex items-center justify-between gap-4 border-b border-muted-line/20 px-4 py-3 sm:px-6">
         <h3 className="min-w-0 truncate font-mono text-xl font-medium text-ink-text sm:text-2xl">
           {project.title}
         </h3>
@@ -30,11 +30,11 @@ export function ProjectCard({
           )}
         >
           <span className="size-2 rounded-full bg-current" />
-          <span className="hidden sm:inline">{statusLabel}</span>
+          <span>{statusLabel}</span>
         </span>
       </header>
 
-      <div className="border-b border-muted-line/20 px-4 pt-4 pb-2 [--media-h:19rem] sm:[--media-h:21rem] xl:[--media-h:22rem]">
+      <div className="border-b border-muted-line/20 px-4 pt-4 pb-2 [--media-h:19rem] sm:[--media-h:21rem] xl:[--media-h:20.5rem]">
         <MediaCarousel
           media={project.media}
           title={project.title}
@@ -44,8 +44,8 @@ export function ProjectCard({
 
       {project.tags.length > 0 && <TagList tags={project.tags} />}
 
-      <div className="@container flex flex-1 flex-col px-5 py-5 sm:px-6">
-        <div className="max-w-prose space-y-3 text-base leading-7 text-ink-text/80">
+      <div className="@container flex flex-1 flex-col px-4 py-6 sm:px-6">
+        <div className="max-w-prose space-y-3 text-base leading-7 text-ink-text">
           <p>
             {project.summary}
           </p>
@@ -55,7 +55,7 @@ export function ProjectCard({
         </div>
 
         {(project.repositoryUrl || project.demoUrl) && (
-          <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row">
+          <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
             {project.repositoryUrl && (
               <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className="btn-secondary">
                 <GithubLogo size={18} weight="fill" />

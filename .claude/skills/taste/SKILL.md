@@ -16,7 +16,7 @@ These win over everything else in this skill.
 1. **The work is the picture.** Every screen shows something real: project media, real UI, real code, the system rail. Never a mood gradient, stock art, or a drawn stand-in for a real logo.
 2. **One system.** One spacing scale, one type scale, one radius family, one button pair, one card recipe, one link look. Every color is a token from `src/index.css` (`references/system.md`).
 3. **Equal edges.** Every block starts and ends on the content column's lines. Nothing pokes out one side, nothing scrolls sideways at any width (`references/layout.md`).
-4. **Sections sized to screens.** The hero fills the first screen alone. Every other section is one or two screens of content, its heading first and top aligned, never half empty.
+4. **Sections sized to screens.** The hero fills the first screen alone. Every other section is one to two screens of content, its heading first and top aligned, never half empty, and no single card is taller than a screen.
 5. **Motion in three places only:** the hero's entrance once on load, the one or two moments the page owns (the system rail, the project wheel), and the hover and press layer. Nothing fades in on scroll (`references/motion.md`).
 6. **No caption under any image.** A heading names the set; a project's name sits inside its card.
 7. **Copy is plain and true.** Every fact comes from `src/content/profile.content.ts`. Nothing invented, no slop words, in Caleb's voice (`references/copy.md`).
@@ -34,7 +34,7 @@ These win over everything else in this skill.
 ## Checklist
 
 - **First screen:** says who and what with one hard fact (a school, a company, a shipped thing), at most two actions, nothing of the next section showing at 1440x900 or 390x844.
-- **Sections:** heading first and top aligned, 1 or 2 screens, no neighbour's heading peeking into its screen, nothing sparse.
+- **Sections:** heading first and top aligned, 1 to 2 screens from content alone, every card fits one screen, nothing sparse.
 - **Edges:** every block on the column lines, the rail and content columns line up with the nav, no sideways scroll at 320.
 - **One system:** one button pair, one card style, one radius family, one link look, two boxes deep at most, no hardcoded hex.
 - **Type:** body text 16px and up in reading text, nothing under 13px, headings at weight 500 or 600, never 700+, lines at most about 65 characters.

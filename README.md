@@ -96,7 +96,7 @@ slide is one image, a few images side by side, an app screenshot in a phone fram
 
 Profile, project, resume, and contact data live in
 `portfolio/src/content/profile.content.ts`. System-rail content is configured in
-`portfolio/src/components/portfolio/portfolio.config.ts`. Static project images
+`portfolio/src/components/portfolio/portfolio.config.ts`; each box's offset there is where it would like to sit, and the rail pushes boxes down when one would overlap the box above. Page copy (headings, intros, contact line) is the `copy` block in `profile.content.ts`. Static project images
 and videos, the downloadable resume, and the social preview live in
 `portfolio/public/`.
 

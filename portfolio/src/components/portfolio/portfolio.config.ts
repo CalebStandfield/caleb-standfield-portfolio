@@ -242,8 +242,8 @@ export const systemNodes: SystemNodeData[] = [
   }),
   node({
     id: "redis",
-    title: "Redis Cache",
-    subtitle: "Read-through cache",
+    title: "Redis",
+    subtitle: "Hot reads",
     icon: Lightning,
     kind: "data",
     language: "rust",

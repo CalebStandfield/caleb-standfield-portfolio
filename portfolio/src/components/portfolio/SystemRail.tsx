@@ -42,6 +42,7 @@ import type {
   TrafficScenario,
 } from "./portfolio.types";
 import { warnRailOverlaps } from "./railOverlap";
+import { stackRail } from "./railStack";
 import { keepIfSame } from "./sameLayout";
 import { useTypedCode } from "./useTypedCode";
 
@@ -404,6 +405,7 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
   const [nodeRects, setNodeRects] = useState<Record<string, Rect>>({});
   const [size, setSize] = useState<RailSize>({ width: 0, height: 0 });
   const [stagePositions, setStagePositions] = useState(DEFAULT_STAGE_POSITIONS);
+  const [itemHeights, setItemHeights] = useState<Record<string, number>>({});
 
   const measure = useCallback(() => {
     const rail = railRef.current;
@@ -432,10 +434,18 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
       };
     });
 
+    // heights of the clusters and standalone nodes, so stackRail can keep them apart
+    const nextItemHeights: Record<string, number> = {};
+    rail.querySelectorAll<HTMLElement>("[data-system-cluster], [data-system-standalone]").forEach((element) => {
+      const id = element.dataset.systemCluster ?? element.dataset.systemStandalone;
+      if (id) nextItemHeights[id] = element.offsetHeight;
+    });
+
     // most observer calls repeat the last reading; keep the old objects then
     // so the routing memo and the node tree stay put
     setStagePositions(keepIfSame(nextPositions));
     setNodeRects(keepIfSame(nextNodeRects));
+    setItemHeights(keepIfSame(nextItemHeights));
     setSize(keepIfSame({ width: railBox.width, height: railBox.height }));
   }, []);
 
@@ -455,19 +465,38 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
     };
   }, [measure]);
 
+  // where each cluster and standalone node sits: its anchor plus offset, pushed down below the box above when they would collide
+  const itemTops = useMemo(
+    () =>
+      stackRail(
+        [
+          ...systemClusters.map((cluster) => ({ id: cluster.id, desired: stagePositions[cluster.stage] + cluster.offset })),
+          ...systemStandalones.map((standalone) => ({ id: standalone.nodeId, desired: stagePositions[standalone.stage] + standalone.offset })),
+        ],
+        itemHeights,
+      ),
+    [stagePositions, itemHeights],
+  );
+
+  // the rail column is at least as tall as its lowest box, so a stacked box never runs past the page
+  const railMinHeight = useMemo(
+    () => Math.max(0, ...Object.entries(itemTops).map(([id, top]) => top + (itemHeights[id] ?? 0))) + 48,
+    [itemTops, itemHeights],
+  );
+
   // moving a cluster (new stage position) shifts its nodes without resizing
   // them, so the observer never sees it. re-measure once they land so edges
   // follow. converges: the second pass reads the same positions and bails.
   useLayoutEffect(() => {
     measure();
-  }, [measure, stagePositions]);
+  }, [measure, stagePositions, itemTops]);
 
   // dev only: once the layout has settled, warn if hand-tuned offsets made two rail boxes collide
   useEffect(() => {
     if (!import.meta.env.DEV) return;
     const id = window.setTimeout(() => railRef.current && warnRailOverlaps(railRef.current), 800);
     return () => window.clearTimeout(id);
-  }, [stagePositions]);
+  }, [itemTops]);
 
   const registerNode = useCallback(
     (id: string) => (element: HTMLDivElement | null) => {
@@ -624,8 +653,9 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
       ref={railRef}
       aria-label="Interactive profile-platform reference architecture"
       className="relative min-w-0 self-stretch border-x border-muted-line/[0.06] bg-surface/[0.035]"
+      style={{ minHeight: railMinHeight }}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,color-mix(in_srgb,var(--color-orange)_4.5%,transparent),transparent_18%),radial-gradient(circle_at_50%_46%,color-mix(in_srgb,var(--color-blue)_3.5%,transparent),transparent_22%),radial-gradient(circle_at_50%_76%,color-mix(in_srgb,var(--color-violet)_4%,transparent),transparent_22%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,color-mix(in_srgb,var(--color-orange)_4.5%,transparent),transparent_18%),radial-gradient(circle_at_50%_46%,color-mix(in_srgb,var(--color-blue)_3.5%,transparent),transparent_22%),radial-gradient(circle_at_50%_76%,color-mix(in_srgb,var(--color-cyan)_3%,transparent),transparent_22%)]" />
 
       <svg
         className="pointer-events-none absolute inset-0 z-[3] size-full overflow-visible"
@@ -748,7 +778,7 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
         <SystemCluster
           key={cluster.id}
           cluster={cluster}
-          top={stagePositions[cluster.stage] + cluster.offset}
+          top={itemTops[cluster.id]}
           active={cluster.scene === activeScene}
           reduceMotion={Boolean(reduceMotion)}
           registerNode={registerNode}
@@ -767,7 +797,7 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
             className="absolute z-[4]"
             style={{
               ...alignedStyle(standalone.width, standalone.align),
-              top: stagePositions[standalone.stage] + standalone.offset,
+              top: itemTops[standalone.nodeId],
             }}
             initial={false}
             animate={{ opacity: active ? 1 : 0.66 }}
@@ -935,7 +965,7 @@ const SystemCluster = memo(function SystemCluster({
     <motion.section
       data-system-cluster={cluster.id}
       aria-label={cluster.title}
-      className="absolute z-[2] rounded-[1.2rem] border border-muted-line/14 bg-ink/60 p-3 shadow-card backdrop-blur-[2px] xl:p-4"
+      className="absolute z-[2] rounded-2xl border border-muted-line/14 bg-ink/60 p-3 shadow-card backdrop-blur-[2px] xl:p-4"
       style={{
         ...alignedStyle(cluster.width, cluster.align),
         top,
@@ -1028,7 +1058,7 @@ const SystemNode = memo(function SystemNode({
     <div
       ref={registerRef}
       data-system-node={node.id}
-      className="relative min-w-0 overflow-hidden rounded-[0.7rem] border bg-panel shadow-node"
+      className="relative min-w-0 overflow-hidden rounded-xl border bg-panel shadow-node"
       style={{
         borderColor: active
           ? nodeBorder(node.kind)
@@ -1046,10 +1076,10 @@ const SystemNode = memo(function SystemNode({
           <Icon size={14} weight="bold" />
         </span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate font-heading text-[clamp(0.62rem,0.7vw,0.72rem)] font-semibold text-ink-text">
+          <span className="block truncate font-heading text-[13px] font-medium text-ink-text">
             {node.title}
           </span>
-          <span className="mt-0.5 block truncate text-[clamp(0.5rem,0.54vw,0.57rem)] leading-3 text-muted-line">
+          <span className="mt-0.5 block truncate text-[11px] leading-4 text-muted-line">
             {node.subtitle}
           </span>
         </span>
@@ -1076,9 +1106,9 @@ const SystemNode = memo(function SystemNode({
             <span className="font-mono text-[11px] text-muted-line">
               {node.language}
             </span>
-            <span className="size-1 rounded-full bg-green shadow-[0_0_6px_var(--color-green)]" />
+            <span className="size-1 rounded-full bg-green" />
           </div>
-          <pre className="overflow-hidden px-2 pt-1 pb-2 font-mono text-[clamp(0.5rem,0.56vw,0.6rem)] leading-[1.45] xl:px-2.5">
+          <pre className="overflow-hidden px-2 pt-1 pb-2 font-mono text-[11px] leading-[1.45] xl:px-2.5">
             <code>
               {lines.map((spans, index) => (
                 <span

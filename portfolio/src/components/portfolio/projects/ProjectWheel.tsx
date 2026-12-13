@@ -62,25 +62,25 @@ export function ProjectWheel<T>({
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label}>
       {count > 1 && (
-        <div className="mb-4 flex items-center justify-center gap-5 font-mono text-sm">
+        <div className="mb-4 flex items-center justify-center gap-2 font-mono text-sm">
           <button
             type="button"
             aria-label="Previous project"
             onClick={() => step(-1)}
-            className="text-muted-line transition-colors hover:text-orange focus-visible:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+            className="flex size-11 items-center justify-center rounded-md text-muted-line transition-colors hover:text-orange focus-visible:text-orange focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-orange"
           >
             <CaretLeft size={22} weight="bold" />
           </button>
           <p aria-live="polite" className="tabular-nums text-muted-line">
             <span className="text-ink-text">{pad(index + 1)}</span>
-            <span className="mx-2 text-muted-line/60">/</span>
+            <span className="mx-2 text-muted-line">/</span>
             {pad(count)}
           </p>
           <button
             type="button"
             aria-label="Next project"
             onClick={() => step(1)}
-            className="text-muted-line transition-colors hover:text-orange focus-visible:text-orange focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+            className="flex size-11 items-center justify-center rounded-md text-muted-line transition-colors hover:text-orange focus-visible:text-orange focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-orange"
           >
             <CaretRight size={22} weight="bold" />
           </button>
