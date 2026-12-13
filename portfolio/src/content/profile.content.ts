@@ -61,7 +61,7 @@ export const copy = {
     intro: "Cadenza (an Apple Music app), an HTTP server in Rust, a C++ blackjack engine, and a Vim trainer.",
   },
   resume: {
-    title: "Education and skills",
+    title: "Resume",
     intro: "B.S. Computer Science, University of Utah. AI track, Japanese minor, GPA 3.788.",
   },
   contact: {
