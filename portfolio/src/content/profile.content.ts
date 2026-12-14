@@ -61,7 +61,7 @@ export const copy = {
   },
   projects: {
     title: "Projects",
-    intro: "Cadenza (an Apple Music app), an HTTP server in Rust, a C++ blackjack engine, and a Vim trainer.",
+    intro: "Cadenza (an Apple Music app), a Rust server load testing lab, a C++ blackjack engine, and a Vim trainer.",
   },
   resume: {
     title: "Resume",
@@ -126,22 +126,26 @@ export const projectSlots: ProjectData[] = [
   {
     id: "web-server",
     status: "in_progress",
-    title: "Web Server",
+    title: "Server Stress",
     summary:
-      "Multithreaded HTTP server written from scratch in Rust, with a thread pool, async I/O, and static file serving.",
+      "The $12 server challenge on my own hardware. A Rust feed API on SQLite, load tested with k6 to find the most users it holds at p95 under 500ms.",
     details: [
-      "Now load testing it on physical hardware to see how it holds up under concurrent load.",
+      "I built the lab around it: an agent caps the server's CPU and memory with Docker, an orchestrator searches for the max load, and a React dashboard charts every run. Next is swapping axum for my own HTTP server written from scratch.",
     ],
     tags: [
       "Rust",
-      "Concurrency",
-      "Thread Pooling",
-      "Async I/O",
-      "HTTP",
-      "Performance",
+      "axum",
+      "SQLite",
+      "k6",
+      "Docker",
+      "React",
+      "Load Testing",
     ],
-    media: [{ type: "image", src: "/web-server/load-test.png" }],
-    repositoryUrl: "https://github.com/CalebStandfield/custom-http",
+    media: [
+      { type: "image", src: "/web-server/run-steps.png" },
+      { type: "image", src: "/web-server/run-errors.png" },
+      { type: "image", src: "/web-server/new-run.png" },
+    ],
   },
   {
     id: "blackjack",

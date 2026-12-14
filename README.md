@@ -91,7 +91,7 @@ content without mounting the diagram.
 Projects show on a wheel: one project large in front, the next ones peeking at
 the sides. Horizontal scroll, swipe, the arrows, or the arrow keys spin it, and
 a counter shows the position. Each project's media is a list of slides, where a
-slide is one image, a few images side by side, an app screenshot in a phone frame, or a video. Slides change only when you click the arrows or dots. Back to back phone slides keep the phone in place and swap its screen. Videos play only on the front card while it is on screen.
+slide is one image, a few images side by side, an app screenshot in a phone frame, or a video. Slides advance every 4 seconds and pause on hover; the arrows and dots step them by hand. Back to back phone slides keep the phone in place and swap its screen. Videos play only on the front card while it is on screen.
 
 Profile, project, resume, and contact data live in
 `portfolio/src/content/profile.content.ts`. System-rail content is configured in
