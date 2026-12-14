@@ -242,24 +242,68 @@ export const imageManifest: Record<string, ImageEntry> = {
       }
     ]
   },
-  "/web-server/load-test.png": {
-    "width": 2800,
-    "height": 1590,
+  "/web-server/new-run.png": {
+    "width": 2880,
+    "height": 1560,
     "variants": [
       {
-        "url": "/img/web-server/load-test-480.webp",
+        "url": "/img/web-server/new-run-480.webp",
         "width": 480
       },
       {
-        "url": "/img/web-server/load-test-960.webp",
+        "url": "/img/web-server/new-run-960.webp",
         "width": 960
       },
       {
-        "url": "/img/web-server/load-test-1200.webp",
+        "url": "/img/web-server/new-run-1200.webp",
         "width": 1200
       },
       {
-        "url": "/img/web-server/load-test-1600.webp",
+        "url": "/img/web-server/new-run-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/web-server/run-errors.png": {
+    "width": 2880,
+    "height": 1500,
+    "variants": [
+      {
+        "url": "/img/web-server/run-errors-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/img/web-server/run-errors-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/img/web-server/run-errors-1200.webp",
+        "width": 1200
+      },
+      {
+        "url": "/img/web-server/run-errors-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/web-server/run-steps.png": {
+    "width": 2880,
+    "height": 1640,
+    "variants": [
+      {
+        "url": "/img/web-server/run-steps-480.webp",
+        "width": 480
+      },
+      {
+        "url": "/img/web-server/run-steps-960.webp",
+        "width": 960
+      },
+      {
+        "url": "/img/web-server/run-steps-1200.webp",
+        "width": 1200
+      },
+      {
+        "url": "/img/web-server/run-steps-1600.webp",
         "width": 1600
       }
     ]
