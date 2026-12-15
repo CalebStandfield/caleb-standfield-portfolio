@@ -41,7 +41,7 @@ One tell proves little; clusters are the signal. `scripts/taste-lint.mjs` counts
 - The -ing rider tacked onto a fact (", ensuring a smooth experience").
 - The question answered at once ("The result? Faster deploys.") and the colon reveal.
 - Virtue words about himself: passionate, honest, thoughtful, carefully, intentional, genuinely, truly, simply.
-- Eyebrows: a small label over every section heading. The `// label` mono comment is the site's signature; use it where it adds a fact (a path, a stage name), not as a template stamped on every section.
+- Eyebrows: any small label above a heading or box, including `// label` mono comments. Readers see it as slop every time. Never put one above a heading; the heading stands alone.
 - Perfect evenness: every card the same length, every section the same shape. Spend words where there is most to say.
 - Process talk: "This section shows", "Below you'll find". The page never talks about itself.
 - Exclamation marks, emoji bullets, em dashes, smart quotes.

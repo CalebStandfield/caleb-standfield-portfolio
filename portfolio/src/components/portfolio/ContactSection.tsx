@@ -6,7 +6,7 @@ import {
   LinkedinLogo,
 } from "@phosphor-icons/react";
 
-import { contactLinks, copy, site, type ContactId } from "@/content/profile.content";
+import { contactLinks, copy, type ContactId } from "@/content/profile.content";
 import { SectionHeading } from "./SectionHeading";
 
 const icons: Record<ContactId, Icon> = {
@@ -22,7 +22,7 @@ export function ContactSection() {
     <section
       id="contact"
       data-stage="contact"
-      className="flex scroll-mt-0 flex-col pt-24 pb-8 sm:pt-32"
+      className="flex scroll-mt-0 flex-col pt-24 pb-24 sm:pt-32"
     >
       <SectionHeading
         title={copy.contact.title}
@@ -57,13 +57,6 @@ export function ContactSection() {
           </a>
         ))}
       </div>
-
-      <footer className="mt-24 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-muted-line/15 pt-6 font-mono text-[13px] text-muted-line">
-        <span>
-          {site.name}, {new Date().getFullYear()}
-        </span>
-        <span>{copy.contact.footer}</span>
-      </footer>
     </section>
   );
 }

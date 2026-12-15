@@ -15,7 +15,7 @@ const code = `struct Profile {
     certificate: "Data Science",
     school: "University of Utah",
     graduating: "Dec 2026",
-    recent_work: "Adobe LLM pipeline",
+    recent_work: "Adobe SWE Intern",
 }`;
 
 // the snippet is fixed, so tokenize once at load instead of every render

@@ -26,7 +26,7 @@ Geist Variable for text and headings, Geist Mono for code, labels, and anything 
 - Each level at least 1.3x the next from 1024 up (1.2x below).
 - Nothing under 13px. Not chips, not legal lines, not image text. `text-xs` (12px) and `text-[0.66rem]` are out.
 - Never 700 or 800. Size and tracking carry a heading, not weight.
-- Sentence case everywhere. No tracked all-caps labels, no small caps. The `// label` mono comment style is the site's signature; it stays sentence case and is not stacked over every section heading (see `copy.md`, eyebrows).
+- Sentence case everywhere. No tracked all-caps labels, no small caps. No small label above any heading or box, `// label` comments included (see `copy.md`, eyebrows).
 - Reading lines at most about 65 characters (`max-w-prose` or `max-w-2xl`).
 - A number never breaks from its unit. Every word is live text, never baked into an image.
 

@@ -26,6 +26,8 @@ export interface ProjectData {
   media: ProjectMedia[];
   repositoryUrl?: string;
   demoUrl?: string;
+  /** Button text for demoUrl. Defaults to "Try the demo". */
+  demoLabel?: string;
 }
 
 export type ContactId = "email" | "github" | "linkedin";
@@ -42,10 +44,10 @@ export const site = {
   url: "https://calebstandfield.dev",
   title: "Software Engineer Portfolio",
   tagline:
-    "New grad full stack software engineer (Dec 2026). Software Engineer Intern at Adobe in summer 2026, where I built an LLM code migration pipeline. University of Utah: B.S. Computer Science (AI track), Japanese minor, Data Science Certificate.",
+    "New grad full stack software engineer (Dec 2026). Software Engineer Intern at Adobe in summer 2026, where I built a code migration pipeline that pairs deterministic transforms with LLM translation. University of Utah: B.S. Computer Science (AI track), Japanese minor, Data Science Certificate.",
   // Paragraphs, rendered in order.
   about: [
-    "I'm a full-stack engineer who likes backend and systems work. At Adobe I built an end-to-end LLM code migration pipeline that moves AppMeasurement analytics code to the Web SDK, from ingest through deterministic and LLM translation to writeback. On Cadenza, my capstone Apple Music app, I built the Rust query compiler that turns drag and drop tag queries into SQL, idempotent listening event ingestion, and realtime listen-along sessions over WebSockets. I'm also writing a multithreaded HTTP server from scratch in Rust.",
+    "I'm a full-stack engineer who likes backend and systems work. At Adobe I built an end-to-end code migration pipeline that moves AppMeasurement analytics code to the Web SDK, from ingest through deterministic and LLM translation to writeback. On Cadenza, my capstone Apple Music app, I built realtime listen-along sessions over WebSockets, idempotent listening event ingestion, and the analytics tab on top of it. I'm also writing a multithreaded HTTP server from scratch in Rust.",
   ],
   resumeUrl: "/Caleb_Standfield_Resume.pdf",
 } as const;
@@ -54,7 +56,7 @@ export const site = {
 export const copy = {
   hero: {
     title: "Caleb Standfield, full stack software engineer.",
-    lead: "New grad, University of Utah, Dec 2026. Prev. Software Engineer Intern at Adobe, where I built an LLM pipeline that migrates analytics code to the Web SDK.",
+    lead: "New grad, University of Utah, Dec 2026. Prev. Software Engineer Intern at Adobe, where I built a pipeline that migrates analytics code to the Web SDK with deterministic transforms and LLM translation.",
   },
   experience: {
     title: "Experience",
@@ -102,7 +104,7 @@ export const projectSlots: ProjectData[] = [
     summary:
       "My capstone project, built by a team of four. A music app on top of Apple Music: tag your songs, drag tags into AND, OR, NOT groups, and get a live playlist reflective of your exact mood. Or use Cadenza's AI assistant with NLP to generate playlists for you.",
     details: [
-      "I built the Rust query compiler that turns a drag and drop tag tree into one Postgres statement, the idempotent listening event log that updates play counts in the same transaction, and live sessions where friends listen along over WebSockets.",
+      "I built live sessions where friends listen along and chat over WebSockets, with roles for who can queue songs or control playback. I also built the idempotent listening event log behind the analytics tab, and shared playlists with invite codes.",
     ],
     tags: [
       "Rust",
@@ -123,6 +125,8 @@ export const projectSlots: ProjectData[] = [
       { type: "phone", src: "/cadenza/screens/analytics.webp", alt: "Cadenza analytics with the top songs this week" },
       { type: "phone", src: "/cadenza/screens/live.webp", alt: "Cadenza live session with requests, people and chat" },
     ],
+    demoUrl: "https://cadenzawebsite.xyz",
+    demoLabel: "Visit the site",
   },
   {
     id: "web-server",
@@ -216,7 +220,7 @@ const adobe: ExperienceData = {
   role: "Software Engineer Intern",
   dates: "May 2026 - Aug 2026",
   highlights: [
-    "Built an end-to-end LLM code migration pipeline in Python and TypeScript that converts AppMeasurement analytics code to the Web SDK, extending support beyond Adobe Tags to standalone JavaScript implementations.",
+    "Built an end-to-end code migration pipeline in Python and TypeScript that converts AppMeasurement analytics code to the Web SDK, extending support beyond Adobe Tags to standalone JavaScript implementations.",
     "Made the pipeline source-agnostic, so JavaScript files, code snippets, and Adobe Tags custom code share the same ingest, translation, and writeback stages, with output as snippets, files, or zip archives.",
     "Used Tree-sitter, dependency graphs, and topological sorting to find analytics code and its context, then combined deterministic processing with LLM translation to generate native Web SDK code.",
     "Built frontend and backend review workflows that surface conversion results and point users to the exact code needing manual fixes.",

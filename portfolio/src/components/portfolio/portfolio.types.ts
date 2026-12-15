@@ -64,7 +64,6 @@ export interface SystemStandaloneData {
   offset: number;
   width: number;
   align: SystemAlignment;
-  eyebrow: string;
 }
 
 export interface SystemEdgeData {

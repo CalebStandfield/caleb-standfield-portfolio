@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 
 import { ContactSection } from "@/components/portfolio/ContactSection";
+import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { ExperienceSection } from "@/components/portfolio/ExperienceSection";
 import { ProfileHero } from "@/components/portfolio/ProfileHero";
 import { ProjectSlots } from "@/components/portfolio/ProjectSlots";
@@ -86,6 +87,8 @@ export default function App() {
 
         {showSystemRail && <SystemRail stage={activeStage} />}
       </div>
+
+      <SiteFooter />
     </main>
   );
 }

@@ -66,7 +66,7 @@ export function ProjectCard({
             {project.demoUrl && (
               <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn-secondary">
                 <Globe size={18} weight="bold" />
-                Try the demo
+                {project.demoLabel ?? "Try the demo"}
                 <ArrowUpRight size={16} weight="bold" />
               </a>
             )}

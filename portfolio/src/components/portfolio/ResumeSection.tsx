@@ -22,7 +22,7 @@ export function ResumeSection() {
               <p className="font-heading text-xl font-semibold text-ink-text">
                 {resume.education.school}
               </p>
-              <p className="mt-1 text-lg text-ink-text">
+              <p className="mt-1 text-lg text-orange">
                 {resume.education.degree}
               </p>
             </div>
@@ -37,10 +37,10 @@ export function ResumeSection() {
                 {detail}
               </span>
             ))}
-            <span className="chip text-ink-text">
+            <span className="chip text-cyan">
               {resume.education.graduation}
             </span>
-            <span className="chip text-ink-text">
+            <span className="chip text-orange">
               {resume.education.gpa}
             </span>
           </div>

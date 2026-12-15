@@ -124,7 +124,6 @@ export const systemStandalones: SystemStandaloneData[] = [
     offset: 40,
     width: 54,
     align: "center",
-    eyebrow: "policy boundary",
   },
   {
     nodeId: "object_store",
@@ -133,7 +132,6 @@ export const systemStandalones: SystemStandaloneData[] = [
     offset: 1296,
     width: 52,
     align: "end",
-    eyebrow: "durable media",
   },
   {
     nodeId: "email_gateway",
@@ -142,7 +140,6 @@ export const systemStandalones: SystemStandaloneData[] = [
     offset: 200,
     width: 50,
     align: "start",
-    eyebrow: "external delivery",
   },
   {
     nodeId: "backup_vault",
@@ -151,7 +148,6 @@ export const systemStandalones: SystemStandaloneData[] = [
     offset: 370,
     width: 54,
     align: "end",
-    eyebrow: "recovery boundary",
   },
 ];
 

@@ -760,21 +760,6 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
         <RailPulses ref={pulseLayer} segments={segments} pathEls={pathEls} />
       </svg>
 
-      {systemClusters
-        .filter((cluster) => cluster.id === "ingress")
-        .map((cluster) => (
-          <div
-            key={`${cluster.id}-mock-label`}
-            className="absolute z-[4] text-center font-mono text-[13px] text-muted-line"
-            style={{
-              ...alignedStyle(cluster.width, cluster.align),
-              top: stagePositions[cluster.stage] + cluster.offset - 48,
-            }}
-          >
-            <p>// sample system design</p>
-          </div>
-        ))}
-
       {systemClusters.map((cluster) => (
         <SystemCluster
           key={cluster.id}
@@ -804,12 +789,6 @@ export function SystemRail({ stage }: { stage: PortfolioStage }) {
             animate={{ opacity: active ? 1 : 0.66 }}
             transition={{ duration: reduceMotion ? 0 : 0.4 }}
           >
-            <p
-              className="mb-2 font-mono text-[11px]"
-              style={{ color: sceneColor(standalone.scene) }}
-            >
-              {standalone.eyebrow}
-            </p>
             <SystemNode
               node={node}
               active={active}
