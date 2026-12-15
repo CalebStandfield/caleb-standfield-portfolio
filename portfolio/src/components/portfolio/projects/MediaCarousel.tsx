@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CaretLeft, CaretRight, ImageSquare } from "@phosphor-icons/react";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  type Variants,
-} from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 
 import type { ProjectMedia } from "@/content/profile.content";
 import { aspectRatioOf, preloadImages } from "@/lib/images";
@@ -14,17 +9,9 @@ import { ResponsiveImage } from "../ResponsiveImage";
 import { DeviceFrame } from "./DeviceFrame";
 import { mediaBox } from "./mediaBox";
 import { MediaVideo } from "./MediaVideo";
+import { slideTransition, slideVariants } from "./slide";
 
 const AUTO_MS = 4000; // auto-advance interval
-const SLIDE_S = 0.4; // slide transition length, the taste media swap token
-
-// dir 1 = forward: new slide enters from the right, old one leaves left.
-// dir -1 mirrors it for the back arrow and earlier dots.
-const slideVariants: Variants = {
-  enter: (dir: number) => ({ x: `${dir * 100}%` }),
-  center: { x: "0%" },
-  exit: (dir: number) => ({ x: `${dir * -100}%` }),
-};
 
 function slideImages(slide: ProjectMedia): string[] {
   if (slide.type === "image" || slide.type === "phone") return [slide.src];
@@ -36,7 +23,7 @@ function slideKey(slide: ProjectMedia): string {
   return slide.type === "images" ? slide.srcs.join("|") : slide.src;
 }
 
-// Cycles a project's media one slide at a time. Auto-advances every AUTO_MS while `active` and on screen, pauses on hover, and never leaves a video slide on its own. Arrows and dots step it by hand. Fixed-height frame (--media-h), items keep their natural ratio. Back to back phone slides share one motion key, so the phone stays in place and only its screen changes. A single slide shows no controls.
+// Cycles a project's media one slide at a time. Auto-advances every AUTO_MS while `active` and on screen, pauses on hover, and never leaves a video slide on its own. Arrows and dots step it by hand. Fixed-height frame (--media-h), items keep their natural ratio. Back to back phone slides share one motion key, so the phone stays in place and only its screen slides. A single slide shows no controls.
 export function MediaCarousel({
   media,
   title,
@@ -104,7 +91,7 @@ export function MediaCarousel({
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: SLIDE_S, ease: [0.65, 0, 0.35, 1] }}
+              transition={slideTransition}
               className="col-start-1 row-start-1 flex w-full items-center justify-center gap-2"
             >
               <Slide
@@ -113,6 +100,7 @@ export function MediaCarousel({
                 title={title}
                 eager={inView}
                 playing={live}
+                dir={dir}
               />
             </motion.div>
           </AnimatePresence>
@@ -173,15 +161,17 @@ function Slide({
   title,
   eager,
   playing,
+  dir,
 }: {
   slide: ProjectMedia;
   number: number;
   title: string;
   eager: boolean;
   playing: boolean;
+  dir: number;
 }) {
   if (slide.type === "phone") {
-    return <DeviceFrame src={slide.src} alt={slide.alt} eager={eager} />;
+    return <DeviceFrame src={slide.src} alt={slide.alt} eager={eager} dir={dir} />;
   }
 
   if (slide.type === "video") {
