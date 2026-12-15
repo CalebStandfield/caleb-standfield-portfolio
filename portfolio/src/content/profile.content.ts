@@ -42,10 +42,10 @@ export const site = {
   url: "https://calebstandfield.dev",
   title: "Software Engineer Portfolio",
   tagline:
-    "New grad software engineer (Dec 2026), full stack. Software Engineer Intern at Adobe in summer 2026, built an LLM code migration pipeline. University of Utah: B.S. Computer Science (AI track), Japanese minor, Data Science Certificate.",
+    "New grad full stack software engineer (Dec 2026). Software Engineer Intern at Adobe in summer 2026, where I built an LLM code migration pipeline. University of Utah: B.S. Computer Science (AI track), Japanese minor, Data Science Certificate.",
   // Paragraphs, rendered in order.
   about: [
-    "I'm a full-stack engineer with a backend and systems lean, and I've owned LLM features at Adobe and on my capstone. At Adobe I built an end-to-end LLM code migration pipeline that moves AppMeasurement analytics code to the Web SDK, from ingest through deterministic and LLM translation to writeback. On Cadenza, my capstone Apple Music companion app, I own LLM song tagging from the backend service to the mobile UI. On the systems side, I built Cadenza's transactional event ingestion with dedup so retries don't double count, and I'm writing a multithreaded HTTP server from scratch in Rust.",
+    "I'm a full-stack engineer who likes backend and systems work. At Adobe I built an end-to-end LLM code migration pipeline that moves AppMeasurement analytics code to the Web SDK, from ingest through deterministic and LLM translation to writeback. On Cadenza, my capstone Apple Music app, I built the Rust query compiler that turns drag and drop tag queries into SQL, idempotent listening event ingestion, and realtime listen-along sessions over WebSockets. I'm also writing a multithreaded HTTP server from scratch in Rust.",
   ],
   resumeUrl: "/Caleb_Standfield_Resume.pdf",
 } as const;
@@ -100,9 +100,9 @@ export const projectSlots: ProjectData[] = [
     status: "in_progress",
     title: "Cadenza",
     summary:
-      "Music app built on Apple Music. Tag the songs in your library, then pull playlists back out with drag and drop tag queries. Capstone project on a team of four.",
+      "My capstone project, built by a team of four. A music app on top of Apple Music: tag your songs, drag tags into AND, OR, NOT groups, and get a live playlist reflective of your exact mood. Or use Cadenza's AI assistant with NLP to generate playlists for you.",
     details: [
-      "I own LLM song tagging end to end, from the Rust service to the React Native UI. I also built the listening event queue with deduplicated ingestion, so retries never double count.",
+      "I built the Rust query compiler that turns a drag and drop tag tree into one Postgres statement, the idempotent listening event log that updates play counts in the same transaction, and live sessions where friends listen along over WebSockets.",
     ],
     tags: [
       "Rust",
@@ -112,6 +112,7 @@ export const projectSlots: ProjectData[] = [
       "Expo",
       "PostgreSQL",
       "Supabase",
+      "WebSockets",
       "LLM Integration",
     ],
     media: [
@@ -128,9 +129,9 @@ export const projectSlots: ProjectData[] = [
     status: "in_progress",
     title: "Server Stress",
     summary:
-      "The $12 server challenge on my own hardware. A Rust feed API on SQLite, load tested with k6 to find the most users it holds at p95 under 500ms.",
+      "The $12 server challenge on my own hardware. A Rust feed API on SQLite, load tested with k6 to find how many users it can serve with p95 latency under 500ms.",
     details: [
-      "I built the lab around it: an agent caps the server's CPU and memory with Docker, an orchestrator searches for the max load, and a React dashboard charts every run. Next is swapping axum for my own HTTP server written from scratch.",
+      "I built the lab around it: an agent caps the server's CPU and memory with Docker, an orchestrator searches for the max load, and a React dashboard charts every run. Next I'm swapping axum for my own HTTP server, written from scratch.",
     ],
     tags: [
       "Rust",
@@ -152,9 +153,9 @@ export const projectSlots: ProjectData[] = [
     status: "complete",
     title: "Blackjack",
     summary:
-      "Blackjack game engine in C++ and Qt with AI opponents, built on a six person team.",
+      "Blackjack game engine in C++ and Qt with AI opponents, built by a team of six.",
     details: [
-      "A finite state machine drives the game flow and event handling. We ran it as an agile team with daily scrums.",
+      "A finite state machine drives the game flow and event handling. We worked in agile sprints with daily scrums.",
     ],
     tags: [
       "C++",
@@ -183,7 +184,7 @@ export const projectSlots: ProjectData[] = [
     summary:
       "Interactive Vim trainer. Transform text or code in as few keystrokes as you can, with instant feedback and par scores to beat.",
     details: [
-      "I used it for an org lunch and learn, as a Vim refresher and a talk on how to keep using Vim in the age of AI.",
+      "I used it to run a lunch and learn for my org: a Vim refresher plus a talk on how to keep using Vim in the age of AI.",
     ],
     tags: [
       "JavaScript",

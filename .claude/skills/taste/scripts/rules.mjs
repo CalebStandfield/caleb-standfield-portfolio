@@ -12,7 +12,7 @@ const SLOP_WORDS = [
   "delve", "tapestry", "testament to", "realm", "embark", "beacon", "multifaceted", "paradigm", "myriad", "plethora", "meticulous", "intricate",
   "elevate", "unlock", "unleash", "empower", "harness", "supercharge", "seamless", "seamlessly", "effortless", "effortlessly", "cutting-edge",
   "revolutionary", "transformative", "holistic", "next-level", "world-class", "best-in-class", "game-changer", "game-changing", "state-of-the-art",
-  "bespoke", "synergy", "leverage", "leveraging", "reimagine", "powerful", "robust", "passionate", "innovative", "honestly",
+  "bespoke", "synergy", "leverage", "leveraging", "reimagine", "powerful", "robust", "passionate", "innovative", "honestly", "lean", "leans", "leaning",
 ];
 
 const STOCK_LINES = [
